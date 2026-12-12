@@ -1048,6 +1048,19 @@
        APPLICATION LOGIC (State, LocalStorage, Renderers & Event Handlers)
   ====================================================================== -->
   <script>
+    const SEREIN_API_BASE = "https://serein-api.eddiejosevertudazo4.workers.dev";
+
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(`${SEREIN_API_BASE}${path}`, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {}),
+        },
+      })
+      return response.json();
+    }
+    
     // -----------------------------------------------------------------------
     // 1. CONSTANTS & CONFIGURATION
     // -----------------------------------------------------------------------
