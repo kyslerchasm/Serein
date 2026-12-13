@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SEREIN — a fine rain falling from a clear sky just after sunset</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -50,6 +50,7 @@
       background-attachment: fixed;
       color: #1e2238;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(246, 173, 123, 0.25);
     }
 
     /* Falling Serein Raindrops Animation */
@@ -116,6 +117,36 @@
       }
     }
 
+    /* Interactive Selection Pop & Pulse Animation (Revision #4) */
+    @keyframes selectPop {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55);
+      }
+      55% {
+        transform: scale(1.045);
+        box-shadow: 0 0 0 8px rgba(99, 102, 241, 0);
+      }
+      100% {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+      }
+    }
+
+    .choice-selected {
+      animation: selectPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      outline: 2.5px solid #1b1f3b;
+      outline-offset: 1px;
+    }
+
+    .choice-btn {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.95);
+    }
+
     .animate-float {
       animation: floatSlow 5s ease-in-out infinite;
     }
@@ -135,7 +166,7 @@
     }
 
     .screen-fade {
-      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Soft Paper Card Texture & Elevation */
@@ -144,17 +175,6 @@
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.65);
       box-shadow: 0 12px 32px -8px rgba(15, 18, 38, 0.28);
-    }
-
-    .notebook-section {
-      background: #fdfcfa;
-      border: 1px solid #ece7df;
-      box-shadow: 0 4px 20px -4px rgba(27, 31, 59, 0.06);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .notebook-section:hover {
-      box-shadow: 0 10px 28px -6px rgba(27, 31, 59, 0.11);
     }
 
     /* Envelope Styling for Future Self Letter */
@@ -177,7 +197,7 @@
         inset 3px 0 8px rgba(255, 255, 255, 0.14),
         inset -4px 0 12px rgba(0, 0, 0, 0.45);
       border: 1.5px solid rgba(251, 207, 156, 0.32);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
     .notebook-cover-3d:hover {
@@ -201,17 +221,30 @@
       border: 1px solid #e6dfd3;
     }
 
-    @media (max-width: 640px) {
+    /* Cellphone Adjustments (Revisions #1 & #6) */
+    @media (max-width: 767px) {
       .notebook-sheet {
         background-image: radial-gradient(#e0d8ca 1px, transparent 1px);
-        background-size: 20px 20px;
+        background-size: 18px 18px;
+        border-radius: 22px;
+        padding: 16px;
+        min-height: 440px;
+      }
+
+      .notebook-cover-3d {
+        border-radius: 24px;
+        padding: 20px 18px;
+      }
+
+      .sanctuary-card {
+        border-radius: 22px;
       }
     }
 
     @keyframes pageTurnIn {
       0% {
         opacity: 0;
-        transform: perspective(1200px) rotateY(-8deg) translateX(18px);
+        transform: perspective(1200px) rotateY(-6deg) translateX(14px);
       }
       100% {
         opacity: 1;
@@ -220,7 +253,7 @@
     }
 
     .page-turn-anim {
-      animation: pageTurnIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: pageTurnIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Polaroid Photo Card */
@@ -258,7 +291,7 @@
     .journal-locked select:not(.unlock-exempt),
     .journal-locked button:not(.unlock-exempt) {
       pointer-events: none;
-      opacity: 0.82;
+      opacity: 0.85;
     }
   </style>
 </head>
@@ -267,18 +300,18 @@
   <!-- Ambient Twilight Rain Backdrop -->
   <div id="rain-backdrop" class="rain-container"></div>
 
-  <!-- Toast Notification Container (Replaces alert/confirm) -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 flex flex-col gap-2 max-w-sm sm:w-full pointer-events-none"></div>
 
   <!-- =====================================================================
        1. WELCOME SCREEN ANIMATION
   ====================================================================== -->
-  <section id="screen-welcome" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 text-center text-white screen-fade">
+  <section id="screen-welcome" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-8 text-center text-white screen-fade">
     <div class="max-w-xl mx-auto flex flex-col items-center">
       <!-- Animated Custom SVG Logo: Letter S + Sunset Horizon + Falling Fine Rain -->
       <div class="relative mb-6 animate-float">
         <div class="absolute inset-0 rounded-full bg-amber-300/20 blur-2xl animate-glow"></div>
-        <svg width="156" height="156" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 drop-shadow-2xl">
+        <svg width="148" height="148" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 drop-shadow-2xl">
           <defs>
             <linearGradient id="sunsetCircle" x1="30" y1="20" x2="130" y2="140" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#2b315e" />
@@ -296,32 +329,19 @@
             </linearGradient>
           </defs>
 
-          <!-- Outer Twilight Halo -->
           <circle cx="80" cy="80" r="72" fill="url(#sunsetCircle)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
-          
-          <!-- After-Sunset Warm Horizon Glow -->
           <path d="M22 108 C45 96, 115 96, 138 108 A68 68 0 0 1 22 108 Z" fill="url(#sunGlow)" />
-          
-          <!-- Setting Sun Arc -->
           <path d="M56 105 A24 24 0 0 1 104 105" stroke="#ffd8b8" stroke-width="2" stroke-linecap="round" opacity="0.85" />
-
-          <!-- Subtle Twilight Stars -->
           <circle cx="44" cy="48" r="1.8" fill="#fff" opacity="0.85" />
           <circle cx="118" cy="44" r="2.2" fill="#fde68a" opacity="0.9" />
           <circle cx="124" cy="70" r="1.4" fill="#fff" opacity="0.7" />
           <path d="M40 72 L42 76 L46 78 L42 80 L40 84 L38 80 L34 78 L38 76 Z" fill="#e4e2ff" opacity="0.75" />
-
-          <!-- Delicate Cloud Wisps -->
           <path d="M35 58 Q46 52 57 58" stroke="rgba(255,255,255,0.35)" stroke-width="1.6" stroke-linecap="round" />
           <path d="M102 60 Q114 54 125 60" stroke="rgba(255,255,255,0.35)" stroke-width="1.6" stroke-linecap="round" />
-
-          <!-- Flowing Letter "S" Connected to Rain & Sky -->
           <path d="M98 46 C98 36, 62 35, 62 53 C62 71, 102 69, 102 90 C102 109, 60 110, 60 95"
                 stroke="url(#sRibbon)" stroke-width="7.5" stroke-linecap="round" fill="none" />
-          <!-- Delicate Inner Flourish on S -->
           <path d="M98 46 C104 46, 106 52, 101 55" stroke="#ffd8b8" stroke-width="2" stroke-linecap="round" />
 
-          <!-- Animated Fine Raindrops Falling from the S & Clear Sky -->
           <g class="animate-drip-1">
             <path d="M52 84 C52 84, 49 89, 52 91 C55 89, 52 84, 52 84 Z" fill="#e4e2ff" />
             <line x1="52" y1="73" x2="52" y2="80" stroke="#e4e2ff" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
@@ -337,16 +357,14 @@
         </svg>
       </div>
 
-      <!-- Brand Title & Tagline -->
-      <span class="uppercase tracking-[0.35em] text-xs text-amber-200/90 font-medium mb-2">Your Gentle Digital Sanctuary</span>
+      <span class="uppercase tracking-[0.3em] text-[11px] sm:text-xs text-amber-200/90 font-medium mb-2">Your Gentle Digital Sanctuary</span>
       <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-[0.18em] text-white drop-shadow-md mb-4">
         SEREIN
       </h1>
-      <p class="font-serif italic tracking-normal [word-spacing:0.18em] text-xl sm:text-2xl text-indigo-100/90 max-w-md leading-relaxed mb-9">
+      <p class="font-serif italic tracking-normal [word-spacing:0.18em] text-lg sm:text-2xl text-indigo-100/90 max-w-md leading-relaxed mb-9">
         “a fine rain falling from a clear sky just after sunset”
       </p>
 
-      <!-- Manual Enter Button -->
       <button type="button" onclick="enterAuthFromWelcome()" class="group inline-flex items-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-amber-200/25 via-white/20 to-indigo-300/25 hover:from-amber-200/35 hover:to-indigo-300/35 border border-amber-200/45 text-white font-semibold text-base tracking-widest uppercase backdrop-blur-md transition-all duration-300 shadow-2xl hover:shadow-amber-200/20 hover:scale-105">
         <span>Enter</span>
         <i data-lucide="arrow-right" class="w-5 h-5 text-amber-200 transition-transform group-hover:translate-x-1.5"></i>
@@ -357,15 +375,13 @@
   <!-- =====================================================================
        2. LOG IN / SIGN UP PAGE
   ====================================================================== -->
-  <section id="screen-auth" class="hidden relative z-10 min-h-screen flex items-center justify-center px-4 py-10 screen-fade">
-    <div class="sanctuary-card relative w-full max-w-md rounded-3xl p-7 sm:p-9">
-      <!-- X (Cancel) Button to Return to Welcome Screen -->
+  <section id="screen-auth" class="hidden relative z-10 min-h-screen flex items-center justify-center px-4 py-8 screen-fade">
+    <div class="sanctuary-card relative w-full max-w-md rounded-3xl p-6 sm:p-9">
       <button type="button" onclick="returnToWelcomeScreen()" title="Back to Welcome Screen" aria-label="Return to Welcome Screen"
         class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200/80 flex items-center justify-center transition-all">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
-      <!-- Mini Brand Header -->
       <div class="text-center mb-6">
         <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-twilight-800 to-indigo-600 text-amber-200 font-serif text-2xl font-bold shadow-md mb-3">
           S
@@ -374,7 +390,6 @@
         <p class="text-xs italic font-serif text-slate-500 mt-0.5">a fine rain falling from a clear sky just after sunset</p>
       </div>
 
-      <!-- Auth Mode Toggle Tabs -->
       <div class="grid grid-cols-2 p-1.5 bg-slate-100 rounded-2xl mb-6">
         <button id="tab-login" type="button" onclick="switchAuthTab('login')" class="py-2.5 text-sm font-semibold rounded-xl transition-all bg-white text-twilight-900 shadow-sm">
           Log In
@@ -384,7 +399,6 @@
         </button>
       </div>
 
-      <!-- Error / Info Banner -->
       <div id="auth-message" class="hidden mb-4 p-3.5 rounded-2xl text-xs font-medium flex items-start gap-2.5"></div>
 
       <!-- LOG IN FORM -->
@@ -463,7 +477,6 @@
         </button>
       </form>
 
-      <!-- About Serein Trigger on Auth Page -->
       <div class="mt-5 pt-4 border-t border-slate-200/80 text-center">
         <button type="button" onclick="openAboutModal()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-twilight-900 transition">
           <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-amber-600"></i>
@@ -473,7 +486,7 @@
     </div>
   </section>
 
-  <!-- ABOUT SEREIN MODAL (Accessible from Welcome & Log In / Sign Up) -->
+  <!-- ABOUT SEREIN MODAL -->
   <div id="modal-about" class="hidden fixed inset-0 z-50 bg-twilight-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="sanctuary-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 max-h-[88vh] overflow-y-auto screen-fade">
       <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200">
@@ -535,8 +548,8 @@
   <!-- =====================================================================
        3. PERSONAL INFORMATION ONBOARDING FORM (After Sign Up)
   ====================================================================== -->
-  <section id="screen-onboarding" class="hidden relative z-10 min-h-screen flex items-center justify-center px-4 py-10 screen-fade">
-    <div class="sanctuary-card w-full max-w-xl rounded-3xl p-7 sm:p-10">
+  <section id="screen-onboarding" class="hidden relative z-10 min-h-screen flex items-center justify-center px-4 py-8 screen-fade">
+    <div class="sanctuary-card w-full max-w-xl rounded-3xl p-6 sm:p-10">
       <div class="flex items-center gap-3 mb-2">
         <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-semibold">Welcome to Serein</span>
         <span class="text-xs text-slate-400">Step 1 of 1</span>
@@ -547,7 +560,6 @@
       </p>
 
       <form id="form-onboarding" onsubmit="handleSaveOnboarding(event)" class="space-y-5">
-        <!-- Required Fields -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
@@ -596,8 +608,7 @@
           </div>
         </div>
 
-        <!-- Optional Educational Background -->
-        <div class="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-4">
+        <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-900 flex items-center gap-1.5">
               <i data-lucide="graduation-cap" class="w-4 h-4"></i>
@@ -646,105 +657,131 @@
   ====================================================================== -->
   <div id="screen-dashboard" class="hidden relative z-10 min-h-screen pb-20">
     <!-- Top Glass Navigation Bar -->
-    <header class="sticky top-0 z-30 bg-twilight-950/80 backdrop-blur-xl border-b border-white/10 text-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <header class="sticky top-0 z-30 bg-twilight-950/85 backdrop-blur-xl border-b border-white/10 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 relative">
         <!-- Brand -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500/40 to-amber-300/30 border border-white/20 flex items-center justify-center font-serif text-xl font-bold text-amber-200">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-indigo-500/40 to-amber-300/30 border border-white/20 flex items-center justify-center font-serif text-lg sm:text-xl font-bold text-amber-200">
             S
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="font-serif text-xl font-bold tracking-widest">SEREIN</span>
-              <span id="header-lock-badge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 font-medium">
+              <span class="font-serif text-lg sm:text-xl font-bold tracking-widest">SEREIN</span>
+              <span id="header-lock-badge" class="hidden text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 font-medium">
                 🔒 Sealed
               </span>
             </div>
-            <p class="text-[11px] text-indigo-200/80 hidden sm:block italic font-serif">a fine rain falling from a clear sky just after sunset</p>
+            <p class="text-[11px] text-indigo-200/80 hidden md:block italic font-serif">a fine rain falling from a clear sky just after sunset</p>
           </div>
         </div>
 
-        <!-- Primary Navigation Pills -->
-        <nav class="flex flex-wrap items-center bg-white/10 p-1 rounded-2xl border border-white/10">
-          <button onclick="switchMainTab('notebook')" id="nav-notebook" class="nav-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-twilight-950 shadow-sm flex items-center gap-1.5">
+        <!-- Desktop Navigation Pills (md and up) -->
+        <nav class="hidden md:flex items-center bg-white/10 p-1 rounded-2xl border border-white/10">
+          <button onclick="switchMainTab('notebook')" id="nav-notebook" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-twilight-950 shadow-sm flex items-center gap-1.5">
             <i data-lucide="book-heart" class="w-4 h-4"></i>
             <span>Journal Notebook</span>
           </button>
-          <button onclick="switchMainTab('history')" id="nav-history" class="nav-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
+          <button onclick="switchMainTab('history')" id="nav-history" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
             <i data-lucide="calendar-heart" class="w-4 h-4"></i>
             <span>History & Insights</span>
           </button>
-          <button onclick="switchMainTab('settings')" id="nav-settings" class="nav-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
+          <button onclick="switchMainTab('settings')" id="nav-settings" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
             <i data-lucide="settings" class="w-4 h-4"></i>
             <span>Settings</span>
           </button>
-          <button onclick="switchMainTab('about')" id="nav-about" class="nav-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
+          <button onclick="switchMainTab('about')" id="nav-about" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
             <i data-lucide="heart-handshake" class="w-4 h-4"></i>
             <span>About Us</span>
           </button>
         </nav>
+
+        <!-- Cellphone Single Menu Button (Revision #2: < 768px) -->
+        <div class="md:hidden relative">
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Open Dashboard Menu"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-amber-300 text-twilight-950 font-bold text-xs shadow-md active:scale-95 transition">
+            <i data-lucide="menu" id="mobile-menu-icon" class="w-4 h-4"></i>
+            <span>Menu</span>
+          </button>
+
+          <!-- Popup Menu with All 4 Dashboard Options -->
+          <div id="mobile-menu-popup" class="hidden absolute right-0 mt-2.5 w-60 rounded-3xl bg-twilight-950/98 backdrop-blur-xl border border-white/20 shadow-2xl p-2 z-50 screen-fade">
+            <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-amber-200/75">
+              Sanctuary Menu
+            </div>
+            <button type="button" onclick="selectMobileTab('notebook')" id="mnav-notebook"
+              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-bold flex items-center gap-2.5 transition bg-amber-300 text-twilight-950 mb-1">
+              <i data-lucide="book-heart" class="w-4 h-4 shrink-0"></i>
+              <span>Journal Notebook</span>
+            </button>
+            <button type="button" onclick="selectMobileTab('history')" id="mnav-history"
+              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-indigo-100 hover:bg-white/10 mb-1">
+              <i data-lucide="calendar-heart" class="w-4 h-4 shrink-0"></i>
+              <span>History &amp; Insights</span>
+            </button>
+            <button type="button" onclick="selectMobileTab('settings')" id="mnav-settings"
+              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-indigo-100 hover:bg-white/10 mb-1">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+              <span>Settings</span>
+            </button>
+            <button type="button" onclick="selectMobileTab('about')" id="mnav-about"
+              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-indigo-100 hover:bg-white/10">
+              <i data-lucide="heart-handshake" class="w-4 h-4 shrink-0"></i>
+              <span>About Us</span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
     <!-- Main Content Container -->
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+    <main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8">
 
       <!-- ===============================================================
-           TAB A: JOURNAL NOTEBOOK (Closed Cover -> 1-Page-Per-Feature Book)
+           TAB A: JOURNAL NOTEBOOK
       ================================================================ -->
       <div id="view-notebook" class="screen-fade">
 
         <!-- STATE 1: CLOSED TACTILE JOURNAL NOTEBOOK ON DASHBOARD -->
-        <div id="notebook-closed-view" class="flex flex-col items-center justify-center py-4 sm:py-8">
-          <div class="text-center mb-6 max-w-lg">
+        <div id="notebook-closed-view" class="flex flex-col items-center justify-center py-3 sm:py-8">
+          <div class="text-center mb-5 sm:mb-6 max-w-lg px-2">
             <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-amber-200 border border-white/15 text-xs font-medium mb-2">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
               <span id="dashboard-greeting-pill">Your Personal Sanctuary</span>
             </span>
             <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white">Your Serein Journal</h1>
-            <p class="text-xs sm:text-sm text-indigo-200/85 mt-1">Tap your notebook below to open its pages and check in with yourself today.</p>
+            <p class="text-xs sm:text-sm text-indigo-200/85 mt-1">Tap your notebook below to open its pages. Everything auto-saves as you go.</p>
           </div>
 
-          <!-- Interactive Closed Book Cover -->
           <div onclick="openJournalNotebook()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') openJournalNotebook()"
-            class="notebook-cover-3d cursor-pointer relative w-full max-w-md rounded-r-[34px] rounded-l-xl p-7 sm:p-10 text-white select-none overflow-hidden group">
+            class="notebook-cover-3d cursor-pointer relative w-full max-w-md rounded-r-[34px] rounded-l-xl p-6 sm:p-10 text-white select-none overflow-hidden group">
 
-            <!-- Left Leather Spine & Stitched Binding -->
-            <div class="absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-black/45 via-white/10 to-black/25 border-r border-amber-200/25"></div>
-            <div class="absolute inset-y-4 left-9 border-l border-dashed border-amber-200/35"></div>
+            <div class="absolute inset-y-0 left-0 w-6 sm:w-7 bg-gradient-to-r from-black/45 via-white/10 to-black/25 border-r border-amber-200/25"></div>
+            <div class="hidden sm:block absolute inset-y-4 left-9 border-l border-dashed border-amber-200/35"></div>
+            <div class="absolute top-0 right-8 sm:right-10 w-6 h-12 sm:h-14 bg-gradient-to-b from-amber-300 to-rose-400 rounded-b-md shadow-md opacity-90 group-hover:h-16 transition-all duration-300"></div>
+            <div class="hidden sm:block absolute inset-y-0 right-5 w-2.5 bg-twilight-950/60 border-x border-amber-200/20"></div>
 
-            <!-- Decorative Bookmark Ribbon -->
-            <div class="absolute top-0 right-10 w-6 h-14 bg-gradient-to-b from-amber-300 to-rose-400 rounded-b-md shadow-md opacity-90 group-hover:h-16 transition-all duration-300"></div>
-
-            <!-- Elastic Strap Detail on Right Edge -->
-            <div class="absolute inset-y-0 right-5 w-2.5 bg-twilight-950/60 border-x border-amber-200/20"></div>
-
-            <!-- Inner Embossed Frame -->
-            <div class="relative z-10 ml-5 mr-3 border border-amber-200/30 rounded-2xl p-6 sm:p-7 flex flex-col items-center text-center bg-white/[0.02]">
-              <!-- Foil S Emblem -->
-              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-200/20 to-indigo-400/20 border border-amber-200/50 flex items-center justify-center mb-4 shadow-inner group-hover:scale-105 transition-transform">
-                <span class="font-serif text-5xl font-bold text-amber-200 drop-shadow">S</span>
+            <div class="relative z-10 ml-4 sm:ml-5 mr-1 sm:mr-3 border border-amber-200/30 rounded-2xl p-5 sm:p-7 flex flex-col items-center text-center bg-white/[0.02]">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-200/20 to-indigo-400/20 border border-amber-200/50 flex items-center justify-center mb-3 sm:mb-4 shadow-inner group-hover:scale-105 transition-transform">
+                <span class="font-serif text-4xl sm:text-5xl font-bold text-amber-200 drop-shadow">S</span>
               </div>
 
-              <span class="text-[10px] uppercase tracking-[0.32em] text-amber-200/80 mb-1">Mental Health Sanctuary</span>
-              <h2 class="font-serif text-4xl sm:text-5xl font-bold tracking-[0.16em] text-amber-100 mb-2">SEREIN</h2>
-              <p class="font-serif italic text-sm sm:text-base text-indigo-100/90 leading-snug mb-4">
+              <span class="text-[10px] uppercase tracking-[0.28em] text-amber-200/80 mb-1">Mental Health Sanctuary</span>
+              <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-[0.16em] text-amber-100 mb-2">SEREIN</h2>
+              <p class="font-serif italic text-xs sm:text-base text-indigo-100/90 leading-snug mb-3 sm:mb-4">
                 “a fine rain falling from a clear sky just after sunset”
               </p>
 
               <div class="w-16 h-px bg-amber-200/35 my-2"></div>
 
-              <p class="text-xs text-indigo-200/85 leading-relaxed mb-6">
+              <p class="text-xs text-indigo-200/85 leading-relaxed mb-5">
                 24 quiet, guided pages to hold your feelings, track your days, and breathe a little lighter.
               </p>
 
-              <!-- Owner Nameplate -->
               <div class="w-full py-2 px-3 rounded-xl bg-black/25 border border-amber-200/25 mb-5">
                 <span class="block text-[9px] uppercase tracking-widest text-amber-200/70">Belongs To</span>
-                <span id="cover-owner-name" class="font-serif text-lg font-semibold text-white">Sanctuary Writer</span>
+                <span id="cover-owner-name" class="font-serif text-base sm:text-lg font-semibold text-white">Sanctuary Writer</span>
               </div>
 
-              <!-- Tap Prompt Badge -->
               <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-200 text-twilight-950 font-bold text-xs tracking-wide shadow-lg group-hover:bg-white transition-colors">
                 <i data-lucide="book-open" class="w-4 h-4"></i>
                 <span>Tap to Open Notebook</span>
@@ -753,33 +790,34 @@
           </div>
         </div>
 
-        <!-- STATE 2: OPENED NOTEBOOK (1 Page Per Feature + Page Turn Controls) -->
+        <!-- STATE 2: OPENED NOTEBOOK -->
         <div id="notebook-opened-view" class="hidden max-w-4xl mx-auto">
 
-          <!-- Top Notebook Toolbar (Close Book, Page Indicator, Table of Contents) -->
-          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4 px-1">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 px-0.5">
             <button type="button" onclick="closeJournalNotebook()"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition">
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition">
               <i data-lucide="book" class="w-4 h-4 text-amber-200"></i>
-              <span>Close Notebook</span>
+              <span>Close Book</span>
             </button>
 
             <div class="flex items-center gap-2">
-              <span id="page-counter-pill" class="px-3.5 py-1.5 rounded-full bg-twilight-950/80 border border-white/15 text-amber-200 text-xs font-bold">
+              <span id="autosave-indicator" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-300/30 text-[11px] font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                <span>Auto-Saved</span>
+              </span>
+              <span id="page-counter-pill" class="px-3 py-1.5 rounded-full bg-twilight-950/80 border border-white/15 text-amber-200 text-xs font-bold">
                 Page 1 of 24
               </span>
               <button type="button" onclick="toggleTocModal()"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-200 hover:bg-amber-100 text-twilight-950 text-xs font-bold shadow-md transition">
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-amber-200 hover:bg-amber-100 text-twilight-950 text-xs font-bold shadow-md transition">
                 <i data-lucide="list" class="w-4 h-4"></i>
-                <span>All 24 Pages</span>
+                <span>Pages</span>
               </button>
             </div>
           </div>
 
-          <!-- Realistic Notebook Page Container -->
-          <div id="active-notebook-sheet" class="notebook-sheet rounded-3xl sm:rounded-r-[32px] sm:rounded-l-2xl p-5 sm:p-9 sm:pl-14 relative min-h-[540px] flex flex-col justify-between page-turn-anim">
+          <div id="active-notebook-sheet" class="notebook-sheet rounded-3xl sm:rounded-r-[32px] sm:rounded-l-2xl p-4 sm:p-9 sm:pl-14 relative min-h-[500px] flex flex-col justify-between page-turn-anim">
 
-            <!-- Spiral Binding Rings Visual on Left (Desktop) -->
             <div class="hidden sm:flex flex-col justify-between py-10 absolute left-2.5 inset-y-0 pointer-events-none">
               <span class="w-4 h-2.5 rounded-full bg-slate-700/80 shadow-inner"></span>
               <span class="w-4 h-2.5 rounded-full bg-slate-700/80 shadow-inner"></span>
@@ -792,24 +830,17 @@
               <span class="w-4 h-2.5 rounded-full bg-slate-700/80 shadow-inner"></span>
             </div>
 
-            <!-- Dynamic Single-Page Header + Built-In Calendar Bar (Shown on Pages 2–23) -->
             <div>
-              <div id="notebook-page-header" class="pb-5 mb-6 border-b border-slate-300/70">
-                <!-- Populated dynamically per page -->
-              </div>
-
-              <!-- Dynamic Feature Page Body (1 Feature per Page) -->
-              <div id="notebook-page-body" class="space-y-5">
-                <!-- Populated dynamically per page -->
-              </div>
+              <div id="notebook-page-header" class="pb-4 sm:pb-5 mb-5 sm:mb-6 border-b border-slate-300/70"></div>
+              <div id="notebook-page-body" class="space-y-4 sm:space-y-5"></div>
             </div>
 
-            <!-- Bottom Page Turn Navigation -->
-            <div class="mt-8 pt-5 border-t border-slate-300/70 flex items-center justify-between gap-3">
+            <!-- Mobile-Friendly Bottom Page Turn Controls -->
+            <div class="mt-7 pt-4 border-t border-slate-300/70 flex items-center justify-between gap-2.5">
               <button id="btn-prev-page" type="button" onclick="turnNotebookPage(-1)"
-                class="unlock-exempt inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-twilight-900 text-xs sm:text-sm font-semibold transition">
+                class="unlock-exempt choice-btn min-h-[44px] inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-2xl bg-slate-200/80 hover:bg-slate-300/80 disabled:opacity-40 disabled:pointer-events-none text-twilight-900 text-xs sm:text-sm font-bold transition">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                <span>Previous Page</span>
+                <span>Prev</span>
               </button>
 
               <span id="bottom-page-title" class="hidden sm:inline-block font-serif italic text-sm text-slate-500">
@@ -817,19 +848,18 @@
               </span>
 
               <button id="btn-next-page" type="button" onclick="turnNotebookPage(1)"
-                class="unlock-exempt inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl bg-twilight-900 hover:bg-twilight-800 disabled:opacity-40 disabled:pointer-events-none text-white text-xs sm:text-sm font-semibold shadow-md transition">
+                class="unlock-exempt choice-btn min-h-[44px] inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-2xl bg-twilight-900 hover:bg-twilight-800 disabled:opacity-40 disabled:pointer-events-none text-white text-xs sm:text-sm font-bold shadow-md transition">
                 <span>Next Page</span>
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
         </div>
-
       </div>
 
-      <!-- TABLE OF CONTENTS MODAL (Quick Jump to Any of the 24 Pages) -->
+      <!-- TABLE OF CONTENTS MODAL -->
       <div id="modal-toc" class="hidden fixed inset-0 z-50 bg-twilight-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="sanctuary-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 max-h-[85vh] flex flex-col screen-fade">
+        <div class="sanctuary-card w-full max-w-2xl rounded-3xl p-5 sm:p-8 max-h-[85vh] flex flex-col screen-fade">
           <div class="flex items-center justify-between pb-4 border-b border-slate-200">
             <div>
               <h3 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900">Notebook Table of Contents</h3>
@@ -840,29 +870,26 @@
             </button>
           </div>
 
-          <div id="toc-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto py-4 pr-1">
-            <!-- Populated dynamically with all 24 pages -->
-          </div>
+          <div id="toc-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto py-4 pr-1"></div>
         </div>
       </div>
 
       <!-- ===============================================================
-           TAB B: HISTORY & INSIGHTS (Calendar + Selected Date Breakdown)
+           TAB B: HISTORY & INSIGHTS
       ================================================================ -->
       <div id="view-history" class="hidden space-y-6 screen-fade">
-        <div class="sanctuary-card rounded-3xl p-6 sm:p-8">
+        <div class="sanctuary-card rounded-3xl p-5 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
-              <h2 class="font-serif text-3xl font-bold text-twilight-900">History & Emotional Insights</h2>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900">History &amp; Emotional Insights</h2>
               <p class="text-xs sm:text-sm text-slate-600">Tap any date on the calendar to revisit your thoughts, mood, and reflections.</p>
             </div>
 
-            <!-- Month Navigation -->
-            <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl self-start">
+            <div class="flex items-center justify-between sm:justify-start gap-2 bg-slate-100 p-1.5 rounded-2xl">
               <button type="button" onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl hover:bg-white text-slate-700 transition">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
               </button>
-              <span id="calendar-month-label" class="px-3 text-sm font-bold text-twilight-900 min-w-[140px] text-center">
+              <span id="calendar-month-label" class="px-3 text-xs sm:text-sm font-bold text-twilight-900 min-w-[130px] text-center">
                 December 2026
               </span>
               <button type="button" onclick="changeCalendarMonth(1)" class="p-2 rounded-xl hover:bg-white text-slate-700 transition">
@@ -871,17 +898,12 @@
             </div>
           </div>
 
-          <!-- Weekday Headers -->
-          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
             <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
           </div>
 
-          <!-- Calendar Days Grid -->
-          <div id="history-calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="history-calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2.5"></div>
 
-          <!-- Color Legend -->
           <div class="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
             <span class="font-semibold">Year in Color Key:</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> Great</span>
@@ -893,21 +915,17 @@
           </div>
         </div>
 
-        <!-- Selected Date Detailed Insights Panel -->
-        <div id="history-detail-panel" class="sanctuary-card rounded-3xl p-6 sm:p-8">
-          <!-- Populated dynamically when a calendar date is tapped -->
-        </div>
+        <div id="history-detail-panel" class="sanctuary-card rounded-3xl p-5 sm:p-8"></div>
       </div>
 
       <!-- ===============================================================
-           TAB C: SETTINGS (Profile Edit, Reset Data with Password, Log Out)
+           TAB C: SETTINGS
       ================================================================ -->
       <div id="view-settings" class="hidden space-y-6 screen-fade">
-        <!-- 1. PROFILE SETTINGS -->
-        <div class="sanctuary-card rounded-3xl p-6 sm:p-8">
+        <div class="sanctuary-card rounded-3xl p-5 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
             <div>
-              <h2 class="font-serif text-3xl font-bold text-twilight-900">Profile & Account Settings</h2>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900">Profile &amp; Account Settings</h2>
               <p class="text-xs sm:text-sm text-slate-600">Updates saved here will immediately reflect in the <span class="font-semibold">“About Me”</span> card of your Journal Notebook.</p>
             </div>
             <span id="settings-username-badge" class="px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-900 text-xs font-bold">
@@ -987,10 +1005,8 @@
           </form>
         </div>
 
-        <!-- 2. RESET DATA (Password Protected) & 3. LOG OUT -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Reset Data Card -->
-          <div class="sanctuary-card rounded-3xl p-6 sm:p-7 border border-rose-200">
+          <div class="sanctuary-card rounded-3xl p-5 sm:p-7 border border-rose-200">
             <div class="flex items-center gap-2.5 text-rose-700 mb-2">
               <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
               <h3 class="font-serif text-2xl font-bold">Reset Journal Data</h3>
@@ -1013,15 +1029,14 @@
             </form>
           </div>
 
-          <!-- Log Out Card -->
-          <div class="sanctuary-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="sanctuary-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-2.5 text-twilight-900 mb-2">
                 <i data-lucide="log-out" class="w-5 h-5"></i>
                 <h3 class="font-serif text-2xl font-bold">Step Out Gently</h3>
               </div>
               <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                Your entries are safely stored in your browser. You can return to Serein whenever you need a quiet moment to breathe and reflect.
+                Your entries auto-save as you write. You can switch apps (like checking the weather) or return to Serein whenever you need a quiet moment.
               </p>
             </div>
             <button type="button" onclick="handleLogout()" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-twilight-950 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
@@ -1033,10 +1048,10 @@
       </div>
 
       <!-- ===============================================================
-           TAB D: ABOUT US (Story, Meaning, Philosophy & Developer Card)
+           TAB D: ABOUT US
       ================================================================ -->
       <div id="view-about" class="hidden space-y-6 screen-fade">
-        <div class="sanctuary-card rounded-3xl p-6 sm:p-9">
+        <div class="sanctuary-card rounded-3xl p-5 sm:p-9">
           <div id="about-tab-content"></div>
         </div>
       </div>
@@ -1045,7 +1060,7 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION LOGIC (State, LocalStorage, Renderers & Event Handlers)
+       APPLICATION LOGIC
   ====================================================================== -->
   <script>
     const SEREIN_API_BASE = "https://serein-api.eddiejosevertudazo4.workers.dev";
@@ -1057,23 +1072,24 @@
           "Content-Type": "application/json",
           ...(options.headers || {}),
         },
-      })
+      });
       return response.json();
     }
-    
+
     // -----------------------------------------------------------------------
     // 1. CONSTANTS & CONFIGURATION
     // -----------------------------------------------------------------------
     const STORAGE_USERS_KEY = 'serein_users_v1';
     const STORAGE_SESSION_KEY = 'serein_active_user_v1';
+    const STORAGE_DRAFT_STATE_KEY = 'serein_live_session_state_v1';
 
     const MOOD_LIST = [
-      { label: 'Great', emoji: '✨', color: 'bg-blue-50 border-blue-300 text-blue-900' },
-      { label: 'Good', emoji: '🌿', color: 'bg-emerald-50 border-emerald-300 text-emerald-900' },
-      { label: 'Okay', emoji: '🌤️', color: 'bg-amber-50 border-amber-300 text-amber-900' },
-      { label: 'Bad', emoji: '🌧️', color: 'bg-violet-50 border-violet-300 text-violet-900' },
-      { label: 'Sad', emoji: '💧', color: 'bg-orange-50 border-orange-300 text-orange-900' },
-      { label: 'Angry', emoji: '🔥', color: 'bg-rose-50 border-rose-300 text-rose-900' },
+      { label: 'Great', emoji: '✨', activeClass: 'bg-blue-600 border-blue-700 text-white shadow-lg ring-4 ring-blue-200 font-bold' },
+      { label: 'Good', emoji: '🌿', activeClass: 'bg-emerald-600 border-emerald-700 text-white shadow-lg ring-4 ring-emerald-200 font-bold' },
+      { label: 'Okay', emoji: '🌤️', activeClass: 'bg-amber-500 border-amber-600 text-white shadow-lg ring-4 ring-amber-200 font-bold' },
+      { label: 'Bad', emoji: '🌧️', activeClass: 'bg-violet-600 border-violet-700 text-white shadow-lg ring-4 ring-violet-200 font-bold' },
+      { label: 'Sad', emoji: '💧', activeClass: 'bg-orange-600 border-orange-700 text-white shadow-lg ring-4 ring-orange-200 font-bold' },
+      { label: 'Angry', emoji: '🔥', activeClass: 'bg-rose-600 border-rose-700 text-white shadow-lg ring-4 ring-rose-200 font-bold' },
     ];
 
     const INTENSITY_LEVELS = ['Low', 'Mild', 'Moderate', 'High', 'Severe'];
@@ -1100,12 +1116,12 @@
     const MONEY_BRACKETS = ['<100', '100-250', '250-500', '500-750', '750-1000', '1000+'];
 
     const YEAR_COLORS = [
-      { colorName: 'Blue', mood: 'Great', hex: '#3b82f6', bgClass: 'bg-blue-500', ringClass: 'ring-blue-400' },
-      { colorName: 'Green', mood: 'Good', hex: '#10b981', bgClass: 'bg-emerald-500', ringClass: 'ring-emerald-400' },
-      { colorName: 'Yellow', mood: 'Okay', hex: '#facc15', bgClass: 'bg-yellow-400', ringClass: 'ring-yellow-300' },
-      { colorName: 'Violet', mood: 'Bad', hex: '#8b5cf6', bgClass: 'bg-violet-500', ringClass: 'ring-violet-400' },
-      { colorName: 'Orange', mood: 'Sad', hex: '#f97316', bgClass: 'bg-orange-500', ringClass: 'ring-orange-400' },
-      { colorName: 'Red', mood: 'Angry', hex: '#ef4444', bgClass: 'bg-rose-500', ringClass: 'ring-rose-400' },
+      { colorName: 'Blue', mood: 'Great', hex: '#3b82f6', bgClass: 'bg-blue-500', activeCard: 'bg-blue-600 border-blue-800 text-white ring-4 ring-blue-300 shadow-lg font-bold' },
+      { colorName: 'Green', mood: 'Good', hex: '#10b981', bgClass: 'bg-emerald-500', activeCard: 'bg-emerald-600 border-emerald-800 text-white ring-4 ring-emerald-300 shadow-lg font-bold' },
+      { colorName: 'Yellow', mood: 'Okay', hex: '#facc15', bgClass: 'bg-yellow-400', activeCard: 'bg-yellow-400 border-yellow-600 text-twilight-950 ring-4 ring-yellow-200 shadow-lg font-bold' },
+      { colorName: 'Violet', mood: 'Bad', hex: '#8b5cf6', bgClass: 'bg-violet-500', activeCard: 'bg-violet-600 border-violet-800 text-white ring-4 ring-violet-300 shadow-lg font-bold' },
+      { colorName: 'Orange', mood: 'Sad', hex: '#f97316', bgClass: 'bg-orange-500', activeCard: 'bg-orange-600 border-orange-800 text-white ring-4 ring-orange-300 shadow-lg font-bold' },
+      { colorName: 'Red', mood: 'Angry', hex: '#ef4444', bgClass: 'bg-rose-500', activeCard: 'bg-rose-600 border-rose-800 text-white ring-4 ring-rose-300 shadow-lg font-bold' },
     ];
 
     const BINGO_TILES = [
@@ -1137,13 +1153,15 @@
 
     // Global App State
     let currentUser = null;
+    let currentTab = 'notebook';
     let activeDate = getTodayISO();
     let calendarViewDate = new Date();
     let selectedHistoryDate = getTodayISO();
-    let currentNotebookPage = 0; // 0 to 23 (24 pages total)
+    let currentNotebookPage = 0;
     let isNotebookOpen = false;
     let pageCalendarOpen = false;
     let pageMiniCalMonth = new Date();
+    let lastAnimatedKey = '';
 
     const NOTEBOOK_PAGES = [
       { id: 'about', num: '01', title: 'About Me', subtitle: 'Your personal sanctuary anchor (read-only profile card)', icon: 'user-check', accent: 'indigo', hasCalendar: false },
@@ -1173,16 +1191,113 @@
     ];
 
     // -----------------------------------------------------------------------
-    // 2. INITIALIZATION & AMBIENT RAIN
+    // 2. INITIALIZATION, AUTO-SAVE & MOBILE APP-SWITCH RESUME (Revision #7)
     // -----------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       createAmbientRain();
       lucide.createIcons();
+      restoreSessionOnLoad();
     });
+
+    // Save whenever user switches apps (e.g., to check Weather), backgrounds tab, or leaves page
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        persistLiveSessionState();
+        saveUsers(getUsers());
+      } else if (document.visibilityState === 'visible' && currentUser) {
+        restoreLiveSessionStateIfNeeded();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      persistLiveSessionState();
+      saveUsers(getUsers());
+    });
+
+    window.addEventListener('beforeunload', () => {
+      persistLiveSessionState();
+      saveUsers(getUsers());
+    });
+
+    // Close mobile menu when tapping outside
+    document.addEventListener('click', (e) => {
+      const popup = document.getElementById('mobile-menu-popup');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (popup && !popup.classList.contains('hidden')) {
+        if (!popup.contains(e.target) && (!btn || !btn.contains(e.target))) {
+          closeMobileMenu();
+        }
+      }
+    });
+
+    function persistLiveSessionState() {
+      if (!currentUser) return;
+      const state = {
+        username: currentUser,
+        currentTab,
+        activeDate,
+        selectedHistoryDate,
+        currentNotebookPage,
+        isNotebookOpen,
+        savedAt: Date.now()
+      };
+      localStorage.setItem(STORAGE_DRAFT_STATE_KEY, JSON.stringify(state));
+    }
+
+    function restoreSessionOnLoad() {
+      const activeUsername = localStorage.getItem(STORAGE_SESSION_KEY);
+      const users = getUsers();
+      if (!activeUsername || !users[activeUsername]) return;
+
+      currentUser = activeUsername;
+      if (!users[currentUser].profile) {
+        showScreen('screen-onboarding');
+        return;
+      }
+
+      restoreLiveSessionStateIfNeeded(true);
+    }
+
+    function restoreLiveSessionStateIfNeeded(initialLoad = false) {
+      try {
+        const raw = localStorage.getItem(STORAGE_DRAFT_STATE_KEY);
+        const state = raw ? JSON.parse(raw) : null;
+        if (!state || state.username !== currentUser) {
+          if (initialLoad) enterDashboard();
+          return;
+        }
+
+        activeDate = state.activeDate || getTodayISO();
+        selectedHistoryDate = state.selectedHistoryDate || activeDate;
+        currentNotebookPage = typeof state.currentNotebookPage === 'number' ? state.currentNotebookPage : 0;
+        isNotebookOpen = Boolean(state.isNotebookOpen);
+        currentTab = state.currentTab || 'notebook';
+
+        const [y, m] = activeDate.split('-').map(Number);
+        pageMiniCalMonth = new Date(y, (m || 1) - 1, 1);
+
+        showScreen('screen-dashboard');
+        updateClosedCoverDetails();
+        renderSettingsForm();
+        switchMainTab(currentTab, { skipResetNotebook: true });
+
+        if (currentTab === 'notebook') {
+          if (isNotebookOpen) {
+            document.getElementById('notebook-closed-view').classList.add('hidden');
+            document.getElementById('notebook-opened-view').classList.remove('hidden');
+            renderCurrentNotebookPage(false);
+          } else {
+            closeJournalNotebook();
+          }
+        }
+      } catch {
+        if (initialLoad) enterDashboard();
+      }
+    }
 
     function createAmbientRain() {
       const container = document.getElementById('rain-backdrop');
-      const count = 42;
+      const count = 38;
       for (let i = 0; i < count; i++) {
         const drop = document.createElement('div');
         drop.className = 'raindrop';
@@ -1206,7 +1321,7 @@
         if (!users[currentUser].profile) {
           showScreen('screen-onboarding');
         } else {
-          enterDashboard();
+          restoreLiveSessionStateIfNeeded(true);
         }
       } else {
         showScreen('screen-auth');
@@ -1224,7 +1339,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 3. STORAGE HELPERS & DEMO SEED
+    // 3. STORAGE HELPERS
     // -----------------------------------------------------------------------
     function getUsers() {
       try {
@@ -1235,7 +1350,11 @@
     }
 
     function saveUsers(users) {
-      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+      try {
+        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+      } catch {
+        showToast('Storage full — try using a smaller photo.');
+      }
     }
 
     function getUserRecord() {
@@ -1248,6 +1367,23 @@
       if (!users[currentUser]) return;
       updaterFn(users[currentUser]);
       saveUsers(users);
+      persistLiveSessionState();
+      flashAutoSaveBadge();
+    }
+
+    function flashAutoSaveBadge() {
+      const badge = document.getElementById('autosave-indicator');
+      if (!badge) return;
+      badge.classList.remove('hidden');
+      badge.classList.add('inline-flex');
+    }
+
+    function saveField(fieldKey, value) {
+      updateUserRecord(user => {
+        if (!user.entries[activeDate]) user.entries[activeDate] = createEmptyEntry();
+        if (user.entries[activeDate].locked && fieldKey !== 'locked') return;
+        user.entries[activeDate][fieldKey] = value;
+      });
     }
 
     function getTodayISO() {
@@ -1366,8 +1502,8 @@
       saveUsers(users);
       currentUser = username;
       localStorage.setItem(STORAGE_SESSION_KEY, username);
+      persistLiveSessionState();
 
-      // Route new Sign Up directly to Personal Information Form
       showToast('Account created! Let’s personalize your notebook.');
       showScreen('screen-onboarding');
     }
@@ -1385,6 +1521,7 @@
 
       currentUser = username;
       localStorage.setItem(STORAGE_SESSION_KEY, username);
+      persistLiveSessionState();
 
       if (!users[username].profile) {
         showScreen('screen-onboarding');
@@ -1393,7 +1530,6 @@
       }
     }
 
-    // Forgot Password Modal
     function openForgotModal() {
       document.getElementById('forgot-msg').classList.add('hidden');
       document.getElementById('modal-forgot').classList.remove('hidden');
@@ -1425,7 +1561,6 @@
       showAuthMessage('Password updated! You can now log in with your new password.', false);
     }
 
-    // Zodiac Auto-Helper & College Program Toggle
     function autoSelectZodiac(dateStr, selectId) {
       if (!dateStr) return;
       const parts = dateStr.split('-');
@@ -1482,8 +1617,33 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. DASHBOARD NAVIGATION & NOTEBOOK RENDERING
+    // 5. DASHBOARD NAVIGATION, MOBILE MENU & NOTEBOOK RENDERING
     // -----------------------------------------------------------------------
+    function toggleMobileMenu() {
+      const popup = document.getElementById('mobile-menu-popup');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isOpen = !popup.classList.contains('hidden');
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        popup.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        lucide.createIcons();
+      }
+    }
+
+    function closeMobileMenu() {
+      const popup = document.getElementById('mobile-menu-popup');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (popup) popup.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function selectMobileTab(tabName) {
+      closeMobileMenu();
+      switchMainTab(tabName);
+    }
+
     function enterDashboard() {
       activeDate = getTodayISO();
       selectedHistoryDate = activeDate;
@@ -1491,6 +1651,8 @@
       pageMiniCalMonth = new Date();
       isNotebookOpen = false;
       currentNotebookPage = 0;
+      currentTab = 'notebook';
+      persistLiveSessionState();
       showScreen('screen-dashboard');
       switchMainTab('notebook');
       updateClosedCoverDetails();
@@ -1505,10 +1667,13 @@
       document.getElementById('dashboard-greeting-pill').textContent = `Welcome back, ${firstName}`;
     }
 
-    function openJournalNotebook(pageIndex = 0) {
+    function openJournalNotebook(pageIndex) {
       isNotebookOpen = true;
-      currentNotebookPage = pageIndex;
+      if (typeof pageIndex === 'number') {
+        currentNotebookPage = pageIndex;
+      }
       pageCalendarOpen = false;
+      persistLiveSessionState();
       document.getElementById('notebook-closed-view').classList.add('hidden');
       document.getElementById('notebook-opened-view').classList.remove('hidden');
       renderCurrentNotebookPage();
@@ -1517,6 +1682,7 @@
     function closeJournalNotebook() {
       isNotebookOpen = false;
       pageCalendarOpen = false;
+      persistLiveSessionState();
       document.getElementById('notebook-opened-view').classList.add('hidden');
       document.getElementById('notebook-closed-view').classList.remove('hidden');
       updateClosedCoverDetails();
@@ -1528,6 +1694,7 @@
       if (nextIdx < 0 || nextIdx >= NOTEBOOK_PAGES.length) return;
       currentNotebookPage = nextIdx;
       pageCalendarOpen = false;
+      persistLiveSessionState();
       renderCurrentNotebookPage(true);
     }
 
@@ -1535,6 +1702,7 @@
       currentNotebookPage = idx;
       pageCalendarOpen = false;
       toggleTocModal(false);
+      persistLiveSessionState();
       if (!isNotebookOpen) {
         openJournalNotebook(idx);
       } else {
@@ -1570,16 +1738,31 @@
       }
     }
 
-    function switchMainTab(tabName) {
+    function switchMainTab(tabName, options = {}) {
+      currentTab = tabName;
+      persistLiveSessionState();
+
       ['notebook', 'history', 'settings', 'about'].forEach(t => {
         document.getElementById(`view-${t}`).classList.add('hidden');
         const btn = document.getElementById(`nav-${t}`);
-        btn.className = 'nav-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5';
+        if (btn) {
+          btn.className = 'nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5';
+        }
+        const mbtn = document.getElementById(`mnav-${t}`);
+        if (mbtn) {
+          mbtn.className = 'w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-indigo-100 hover:bg-white/10 mb-1';
+        }
       });
 
       document.getElementById(`view-${tabName}`).classList.remove('hidden');
       const activeBtn = document.getElementById(`nav-${tabName}`);
-      activeBtn.className = 'nav-pill px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-white text-twilight-950 shadow-sm flex items-center gap-1.5';
+      if (activeBtn) {
+        activeBtn.className = 'nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-twilight-950 shadow-sm flex items-center gap-1.5';
+      }
+      const activeMbtn = document.getElementById(`mnav-${tabName}`);
+      if (activeMbtn) {
+        activeMbtn.className = 'w-full px-3.5 py-3 rounded-2xl text-left text-xs font-bold flex items-center gap-2.5 transition bg-amber-300 text-twilight-950 shadow-sm mb-1';
+      }
 
       if (tabName === 'history') {
         renderHistoryCalendar();
@@ -1591,7 +1774,11 @@
       } else if (tabName === 'notebook') {
         updateClosedCoverDetails();
         if (isNotebookOpen) {
+          document.getElementById('notebook-closed-view').classList.add('hidden');
+          document.getElementById('notebook-opened-view').classList.remove('hidden');
           renderCurrentNotebookPage();
+        } else if (!options.skipResetNotebook) {
+          closeJournalNotebook();
         }
       }
       lucide.createIcons();
@@ -1644,7 +1831,6 @@
             </div>
           </div>
 
-          <!-- Meet the Developer Card -->
           <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-slate-900 to-twilight-900 text-white border border-indigo-400/20 shadow-lg space-y-4">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-serif text-2xl font-bold text-amber-200">Meet the Developer</h3>
@@ -1701,6 +1887,7 @@
       activeDate = newDate;
       const [y, m] = newDate.split('-').map(Number);
       pageMiniCalMonth = new Date(y, m - 1, 1);
+      persistLiveSessionState();
       if (isNotebookOpen) {
         renderCurrentNotebookPage();
       }
@@ -1720,7 +1907,6 @@
       renderCurrentNotebookPage();
     }
 
-    // Build the Built-In Calendar Bar for Pages 2 to 23 (Excluded on Page 1 "About Me" & Page 24 "Lock")
     function buildFeatureCalendarBarHTML(entry) {
       const year = pageMiniCalMonth.getFullYear();
       const month = pageMiniCalMonth.getMonth();
@@ -1740,7 +1926,7 @@
         const hasLog = entries[iso] && (entries[iso].mood || entries[iso].rateDay || entries[iso].highlight || entries[iso].note || entries[iso].yearColor);
         miniCells += `
           <button type="button" onclick="changeJournalDate('${iso}')"
-            class="unlock-exempt h-7 rounded-lg text-[11px] font-semibold transition flex items-center justify-center relative ${
+            class="unlock-exempt h-8 rounded-lg text-[11px] font-semibold transition flex items-center justify-center relative ${
               isSel
                 ? 'bg-twilight-900 text-white shadow-sm'
                 : hasLog
@@ -1754,7 +1940,7 @@
       }
 
       return `
-        <div class="mt-4 p-3 sm:p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm">
+        <div class="mt-3.5 p-3 rounded-2xl bg-white/95 border border-slate-200/90 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
@@ -1768,7 +1954,7 @@
 
             <div class="flex items-center gap-1.5">
               <input type="date" value="${activeDate}" onchange="changeJournalDate(this.value)"
-                class="unlock-exempt px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-twilight-900 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+                class="unlock-exempt px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-twilight-900 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
               <button type="button" onclick="jumpToToday()"
                 class="unlock-exempt px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
                 Today
@@ -1802,8 +1988,8 @@
           ` : ''}
 
           ${entry.locked ? `
-            <div class="mt-3 pt-2.5 border-t border-amber-200/80 flex items-center justify-between gap-2 text-xs text-amber-900 bg-amber-50/80 px-3 py-2 rounded-xl">
-              <span class="font-medium flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5"></i> This date is permanently sealed and cannot be edited. View your answers in History &amp; Insights.</span>
+            <div class="mt-3 pt-2.5 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900 bg-amber-50/90 px-3 py-2 rounded-xl">
+              <span class="font-medium flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> Sealed permanently. View answers in History &amp; Insights.</span>
               <button type="button" onclick="switchMainTab('history')" class="unlock-exempt underline font-bold hover:text-amber-700">View History</button>
             </div>
           ` : ''}
@@ -1811,7 +1997,10 @@
       `;
     }
 
-    // Master Single-Page Renderer (1 Page Per Feature)
+    function animClassFor(key) {
+      return lastAnimatedKey === key ? 'choice-selected' : '';
+    }
+
     function renderCurrentNotebookPage(animate = false) {
       const pageMeta = NOTEBOOK_PAGES[currentNotebookPage];
       const entry = getEntry(activeDate);
@@ -1825,7 +2014,6 @@
         sheet.classList.add('page-turn-anim');
       }
 
-      // Update Header Lock Badge
       const headerBadge = document.getElementById('header-lock-badge');
       if (entry.locked) {
         headerBadge.classList.remove('hidden');
@@ -1833,23 +2021,21 @@
         headerBadge.classList.add('hidden');
       }
 
-      // Update Top & Bottom Page Indicators
       document.getElementById('page-counter-pill').textContent = `Page ${currentNotebookPage + 1} of ${NOTEBOOK_PAGES.length}`;
       document.getElementById('bottom-page-title').textContent = `Page ${pageMeta.num} • ${pageMeta.title}`;
       document.getElementById('btn-prev-page').disabled = currentNotebookPage === 0;
       document.getElementById('btn-next-page').disabled = currentNotebookPage === NOTEBOOK_PAGES.length - 1;
 
-      // Render Page Header + Optional Calendar (Excluded for Page 1 "About Me" and Page 24 "Lock")
       headerEl.innerHTML = `
         <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-twilight-900 to-indigo-700 text-amber-200 flex flex-col items-center justify-center shadow-md shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-twilight-900 to-indigo-700 text-amber-200 flex flex-col items-center justify-center shadow-md shrink-0">
               <span class="text-[9px] uppercase tracking-widest opacity-75">Page</span>
-              <span class="font-serif text-lg font-bold leading-none">${pageMeta.num}</span>
+              <span class="font-serif text-base sm:text-lg font-bold leading-none">${pageMeta.num}</span>
             </div>
             <div>
               <h2 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900 leading-tight">${pageMeta.title}</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${pageMeta.subtitle}</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${pageMeta.subtitle}</p>
             </div>
           </div>
           <div class="hidden sm:flex w-10 h-10 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-700 items-center justify-center shrink-0">
@@ -1859,15 +2045,14 @@
         ${pageMeta.hasCalendar ? buildFeatureCalendarBarHTML(entry) : ''}
       `;
 
-      // Lock body inputs if sealed (except on Page 1 and Page 24)
       if (entry.locked && pageMeta.hasCalendar) {
         bodyEl.classList.add('journal-locked');
       } else {
         bodyEl.classList.remove('journal-locked');
       }
 
-      // Render Dedicated Creative Page Content
       bodyEl.innerHTML = getFeaturePageHTML(pageMeta.id, entry);
+      lastAnimatedKey = '';
       lucide.createIcons();
     }
 
@@ -1876,54 +2061,48 @@
       const p = user.profile || {};
 
       switch (pageId) {
-        // PAGE 01: ABOUT ME (No Calendar, Read-Only Profile Card)
         case 'about': {
           const items = [
-            { label: 'Full Name', value: p.fullName || '—', icon: 'user', bg: 'bg-indigo-50 border-indigo-100' },
-            { label: 'Birthday', value: formatNiceDate(p.birthday) || '—', icon: 'cake', bg: 'bg-rose-50 border-rose-100' },
-            { label: 'Zodiac Sign', value: p.zodiac || '—', icon: 'sparkles', bg: 'bg-amber-50 border-amber-100' },
-            { label: 'Address', value: p.address || '—', icon: 'map-pin', bg: 'bg-emerald-50 border-emerald-100' },
-            { label: 'School', value: p.school || 'Not specified', icon: 'school', bg: 'bg-sky-50 border-sky-100' },
+            { label: 'Full Name', value: p.fullName || '—', icon: 'user', bg: 'bg-indigo-50 border-indigo-200' },
+            { label: 'Birthday', value: formatNiceDate(p.birthday) || '—', icon: 'cake', bg: 'bg-rose-50 border-rose-200' },
+            { label: 'Zodiac Sign', value: p.zodiac || '—', icon: 'sparkles', bg: 'bg-amber-50 border-amber-200' },
+            { label: 'Address', value: p.address || '—', icon: 'map-pin', bg: 'bg-emerald-50 border-emerald-200' },
+            { label: 'School', value: p.school || 'Not specified', icon: 'school', bg: 'bg-sky-50 border-sky-200' },
             {
               label: 'Educational Level',
               value: p.level ? (p.level === 'College' && p.program ? `${p.level} • ${p.program}` : p.level) : 'Not specified',
               icon: 'graduation-cap',
-              bg: 'bg-violet-50 border-violet-100'
+              bg: 'bg-violet-50 border-violet-200'
             }
           ];
           return `
             <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-twilight-900 via-twilight-800 to-indigo-900 text-white shadow-lg relative overflow-hidden">
-              <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-amber-300/15 blur-xl"></div>
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-14 h-14 rounded-2xl bg-amber-200/20 border border-amber-200/40 flex items-center justify-center font-serif text-3xl font-bold text-amber-200">
+                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-200/20 border border-amber-200/40 flex items-center justify-center font-serif text-2xl sm:text-3xl font-bold text-amber-200 shrink-0">
                     ${escapeHTML((p.fullName || 'S').charAt(0).toUpperCase())}
                   </div>
                   <div>
                     <span class="text-[10px] uppercase tracking-widest text-amber-200/85">Journal Keeper</span>
-                    <h3 class="font-serif text-2xl sm:text-3xl font-bold">${escapeHTML(p.fullName || 'Sanctuary Writer')}</h3>
+                    <h3 class="font-serif text-xl sm:text-3xl font-bold">${escapeHTML(p.fullName || 'Sanctuary Writer')}</h3>
                     <p class="text-xs text-indigo-200">@${escapeHTML(currentUser)}</p>
                   </div>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium">Read-Only</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] sm:text-[11px] font-medium shrink-0">Read-Only</span>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${items.map(item => `
-                <div class="p-4 rounded-2xl border ${item.bg} transition-transform hover:-translate-y-0.5">
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5 mb-1">
+                <div class="p-4 rounded-2xl border ${item.bg}">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5 mb-1">
                     <i data-lucide="${item.icon}" class="w-3.5 h-3.5 text-twilight-800"></i>
                     <span>${item.label}</span>
                   </div>
-                  <div class="text-sm sm:text-base font-bold text-twilight-900">${escapeHTML(item.value)}</div>
+                  <div class="text-sm sm:text-base font-bold text-twilight-950">${escapeHTML(item.value)}</div>
                 </div>
               `).join('')}
             </div>
-
-            <p class="text-xs text-slate-500 italic text-center pt-2">
-              Need to update your personal details? Visit the <span class="font-semibold text-indigo-700">Settings</span> tab anytime.
-            </p>
           `;
         }
 
@@ -1931,23 +2110,24 @@
         case 'rateDay': {
           const starsVisual = entry.rateDay ? '★'.repeat(entry.rateDay) + '☆'.repeat(5 - entry.rateDay) : '☆☆☆☆☆';
           return `
-            <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50/60 to-yellow-50 border border-amber-200/80 text-center">
-              <div class="text-3xl sm:text-4xl tracking-widest text-amber-500 mb-2 drop-shadow-sm">${starsVisual}</div>
-              <p class="text-xs sm:text-sm font-medium text-amber-950 mb-5">
-                ${entry.rateDay ? RATE_CAPTIONS[entry.rateDay] : 'Tap a lantern below to rate how today felt (1 = lowest, 5 = highest)'}
+            <div class="p-4 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-yellow-50 border-2 border-amber-200 text-center">
+              <div class="text-3xl sm:text-4xl tracking-widest text-amber-500 mb-2">${starsVisual}</div>
+              <p class="text-xs sm:text-sm font-semibold text-amber-950 mb-4">
+                ${entry.rateDay ? RATE_CAPTIONS[entry.rateDay] : 'Tap a rating below (1 = lowest, 5 = highest)'}
               </p>
-              <div class="grid grid-cols-5 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+              <div class="grid grid-cols-5 gap-2 sm:gap-3.5 max-w-lg mx-auto">
                 ${[1, 2, 3, 4, 5].map(num => {
                   const active = entry.rateDay === num;
+                  const pop = animClassFor(`rateDay-${num}`);
                   return `
                     <button type="button" onclick="selectRateDay(${num})"
-                      class="py-4 sm:py-5 rounded-2xl border transition-all flex flex-col items-center justify-center gap-1.5 ${
+                      class="choice-btn ${pop} min-h-[68px] py-3 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 ${
                         active
-                          ? 'bg-gradient-to-b from-amber-400 to-orange-500 border-amber-600 text-white shadow-lg scale-105'
-                          : 'bg-white hover:bg-amber-100/60 border-amber-200 text-twilight-900'
+                          ? 'bg-gradient-to-b from-amber-500 to-orange-600 border-amber-900 text-white shadow-lg ring-4 ring-amber-200 font-bold'
+                          : 'bg-white hover:bg-amber-100/70 border-amber-300 text-twilight-950 font-semibold'
                       }">
-                      <span class="font-serif text-2xl font-bold">${num}</span>
-                      <span class="text-[10px] tracking-tighter">${'★'.repeat(num)}</span>
+                      <span class="font-serif text-xl sm:text-2xl font-bold leading-none">${num}</span>
+                      <span class="text-[10px]">${active ? '✓ Selected' : '★'.repeat(num)}</span>
                     </button>
                   `;
                 }).join('')}
@@ -1959,18 +2139,22 @@
         // PAGE 03: MOOD TRACKER
         case 'mood': {
           return `
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               ${MOOD_LIST.map(item => {
                 const isSelected = entry.mood === item.label;
+                const pop = animClassFor(`mood-${item.label}`);
                 return `
                   <button type="button" onclick="selectTrackerField('mood', '${item.label}')"
-                    class="p-5 rounded-3xl border-2 text-center transition-all flex flex-col items-center justify-center gap-2 ${
+                    class="choice-btn ${pop} min-h-[104px] p-4 sm:p-5 rounded-3xl border-2 text-center flex flex-col items-center justify-center gap-1.5 ${
                       isSelected
-                        ? `${item.color} ring-4 ring-indigo-200 font-bold shadow-md scale-[1.03]`
-                        : 'bg-white hover:bg-slate-50 border-slate-200/90 text-slate-700'
+                        ? item.activeClass
+                        : 'bg-white hover:bg-slate-50 border-slate-300 text-slate-800 font-medium shadow-sm'
                     }">
-                    <span class="text-4xl">${item.emoji}</span>
-                    <span class="font-serif text-xl font-bold">${item.label}</span>
+                    <span class="text-3xl sm:text-4xl">${item.emoji}</span>
+                    <span class="font-serif text-lg sm:text-xl font-bold">${item.label}</span>
+                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                      isSelected ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-500'
+                    }">${isSelected ? '✓ Chosen' : 'Tap to select'}</span>
                   </button>
                 `;
               }).join('')}
@@ -1988,27 +2172,28 @@
             Severe: 'Overwhelmed — pause and take gentle care'
           };
           return `
-            <div class="space-y-3">
+            <div class="space-y-2.5 sm:space-y-3">
               ${INTENSITY_LEVELS.map((lvl, idx) => {
                 const isSelected = entry.anxiety === lvl;
+                const pop = animClassFor(`anxiety-${lvl}`);
                 return `
                   <button type="button" onclick="selectTrackerField('anxiety', '${lvl}')"
-                    class="w-full p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 text-left ${
+                    class="choice-btn ${pop} w-full min-h-[60px] p-3.5 sm:p-4 rounded-2xl border-2 flex items-center justify-between gap-3 text-left ${
                       isSelected
-                        ? 'bg-sky-600 border-sky-700 text-white shadow-md scale-[1.01]'
-                        : 'bg-white hover:bg-sky-50/70 border-slate-200 text-twilight-900'
+                        ? 'bg-sky-700 border-sky-950 text-white shadow-lg ring-4 ring-sky-200 font-bold'
+                        : 'bg-white hover:bg-sky-50/70 border-slate-300 text-twilight-950 shadow-sm'
                     }">
                     <div class="flex items-center gap-3">
-                      <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-sky-100 text-sky-800'}">
-                        ${idx + 1}
-                      </span>
+                      <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                        isSelected ? 'bg-amber-300 text-twilight-950' : 'bg-sky-100 text-sky-900 border border-sky-200'
+                      }">${isSelected ? '✓' : idx + 1}</span>
                       <div>
                         <div class="text-sm font-bold">${lvl}</div>
-                        <div class="text-xs ${isSelected ? 'text-sky-100' : 'text-slate-500'}">${descriptions[lvl]}</div>
+                        <div class="text-xs ${isSelected ? 'text-sky-100' : 'text-slate-600'}">${descriptions[lvl]}</div>
                       </div>
                     </div>
-                    <div class="flex gap-1">
-                      ${[0, 1, 2, 3, 4].map(bar => `<span class="w-2 h-5 rounded-full ${bar <= idx ? (isSelected ? 'bg-amber-300' : 'bg-sky-500') : 'bg-slate-200'}"></span>`).join('')}
+                    <div class="flex gap-1 shrink-0">
+                      ${[0, 1, 2, 3, 4].map(bar => `<span class="w-1.5 sm:w-2 h-5 rounded-full ${bar <= idx ? (isSelected ? 'bg-amber-300' : 'bg-sky-600') : 'bg-slate-200'}"></span>`).join('')}
                     </div>
                   </button>
                 `;
@@ -2027,27 +2212,28 @@
             Severe: 'Burnout zone — please rest and be kind to yourself'
           };
           return `
-            <div class="space-y-3">
+            <div class="space-y-2.5 sm:space-y-3">
               ${INTENSITY_LEVELS.map((lvl, idx) => {
                 const isSelected = entry.stress === lvl;
+                const pop = animClassFor(`stress-${lvl}`);
                 return `
                   <button type="button" onclick="selectTrackerField('stress', '${lvl}')"
-                    class="w-full p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 text-left ${
+                    class="choice-btn ${pop} w-full min-h-[60px] p-3.5 sm:p-4 rounded-2xl border-2 flex items-center justify-between gap-3 text-left ${
                       isSelected
-                        ? 'bg-rose-600 border-rose-700 text-white shadow-md scale-[1.01]'
-                        : 'bg-white hover:bg-rose-50/70 border-slate-200 text-twilight-900'
+                        ? 'bg-rose-700 border-rose-950 text-white shadow-lg ring-4 ring-rose-200 font-bold'
+                        : 'bg-white hover:bg-rose-50/70 border-slate-300 text-twilight-950 shadow-sm'
                     }">
                     <div class="flex items-center gap-3">
-                      <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-800'}">
-                        ${idx + 1}
-                      </span>
+                      <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                        isSelected ? 'bg-amber-300 text-twilight-950' : 'bg-rose-100 text-rose-900 border border-rose-200'
+                      }">${isSelected ? '✓' : idx + 1}</span>
                       <div>
                         <div class="text-sm font-bold">${lvl}</div>
-                        <div class="text-xs ${isSelected ? 'text-rose-100' : 'text-slate-500'}">${stressDesc[lvl]}</div>
+                        <div class="text-xs ${isSelected ? 'text-rose-100' : 'text-slate-600'}">${stressDesc[lvl]}</div>
                       </div>
                     </div>
-                    <div class="flex gap-1">
-                      ${[0, 1, 2, 3, 4].map(bar => `<span class="w-2 h-5 rounded-full ${bar <= idx ? (isSelected ? 'bg-amber-300' : 'bg-rose-500') : 'bg-slate-200'}"></span>`).join('')}
+                    <div class="flex gap-1 shrink-0">
+                      ${[0, 1, 2, 3, 4].map(bar => `<span class="w-1.5 sm:w-2 h-5 rounded-full ${bar <= idx ? (isSelected ? 'bg-amber-300' : 'bg-rose-600') : 'bg-slate-200'}"></span>`).join('')}
                     </div>
                   </button>
                 `;
@@ -2059,28 +2245,29 @@
         // PAGE 06: ENERGY TRACKER
         case 'energy': {
           const batteryMeta = {
-            Low: { bars: 1, sub: 'Running on reserve — slow down & recharge', color: 'from-rose-500 to-orange-500' },
-            Medium: { bars: 2, sub: 'Steady enough for gentle daily steps', color: 'from-amber-400 to-yellow-500' },
-            High: { bars: 3, sub: 'Full & vibrant inner battery today', color: 'from-emerald-500 to-teal-500' }
+            Low: { bars: 1, sub: 'Running on reserve — slow down & recharge', color: 'from-rose-600 to-orange-600 ring-rose-200' },
+            Medium: { bars: 2, sub: 'Steady enough for gentle daily steps', color: 'from-amber-500 to-yellow-600 ring-amber-200' },
+            High: { bars: 3, sub: 'Full & vibrant inner battery today', color: 'from-emerald-600 to-teal-600 ring-emerald-200' }
           };
           return `
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               ${ENERGY_LEVELS.map(item => {
                 const isSelected = entry.energy === item.label;
                 const meta = batteryMeta[item.label];
+                const pop = animClassFor(`energy-${item.label}`);
                 return `
                   <button type="button" onclick="selectTrackerField('energy', '${item.label}')"
-                    class="p-6 rounded-3xl border-2 transition-all flex flex-col items-center text-center gap-3 ${
+                    class="choice-btn ${pop} p-5 sm:p-6 rounded-3xl border-2 flex flex-col items-center text-center gap-2.5 ${
                       isSelected
-                        ? `bg-gradient-to-br ${meta.color} border-transparent text-white shadow-xl scale-[1.03]`
-                        : 'bg-white hover:bg-emerald-50/50 border-slate-200 text-twilight-900'
+                        ? `bg-gradient-to-br ${meta.color} border-twilight-950 text-white shadow-xl ring-4 font-bold`
+                        : 'bg-white hover:bg-emerald-50/50 border-slate-300 text-twilight-950 shadow-sm'
                     }">
-                    <span class="text-4xl">${item.icon}</span>
+                    <span class="text-3xl sm:text-4xl">${item.icon}</span>
                     <div class="flex gap-1.5">
-                      ${[1, 2, 3].map(b => `<span class="w-6 h-2.5 rounded-full ${b <= meta.bars ? (isSelected ? 'bg-white' : 'bg-emerald-500') : 'bg-slate-200'}"></span>`).join('')}
+                      ${[1, 2, 3].map(b => `<span class="w-6 h-2.5 rounded-full ${b <= meta.bars ? (isSelected ? 'bg-white' : 'bg-emerald-600') : 'bg-slate-200'}"></span>`).join('')}
                     </div>
-                    <div class="font-serif text-2xl font-bold">${item.label}</div>
-                    <p class="text-xs ${isSelected ? 'text-white/90' : 'text-slate-500'}">${meta.sub}</p>
+                    <div class="font-serif text-2xl font-bold">${isSelected ? '✓ ' : ''}${item.label}</div>
+                    <p class="text-xs ${isSelected ? 'text-white/95' : 'text-slate-600'}">${meta.sub}</p>
                   </button>
                 `;
               }).join('')}
@@ -2091,18 +2278,19 @@
         // PAGE 07: A YEAR OF HEALTH
         case 'health': {
           return `
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               ${HEALTH_LEVELS.map(item => {
                 const isSelected = entry.health === item.label;
+                const pop = animClassFor(`health-${item.label}`);
                 return `
                   <button type="button" onclick="selectTrackerField('health', '${item.label}')"
-                    class="p-5 rounded-3xl border-2 transition-all flex flex-col items-center justify-center gap-2 text-center ${
+                    class="choice-btn ${pop} min-h-[96px] p-4 sm:p-5 rounded-3xl border-2 flex flex-col items-center justify-center gap-1.5 text-center ${
                       isSelected
-                        ? 'bg-teal-600 border-teal-700 text-white shadow-lg scale-105'
-                        : 'bg-white hover:bg-teal-50/70 border-slate-200 text-twilight-900'
+                        ? 'bg-teal-700 border-teal-950 text-white shadow-lg ring-4 ring-teal-200 font-bold'
+                        : 'bg-white hover:bg-teal-50/70 border-slate-300 text-twilight-950 shadow-sm'
                     }">
                     <span class="text-3xl">${item.icon}</span>
-                    <span class="text-sm font-bold">${item.label}</span>
+                    <span class="text-sm font-bold">${isSelected ? '✓ ' : ''}${item.label}</span>
                   </button>
                 `;
               }).join('')}
@@ -2114,23 +2302,24 @@
         case 'sleep': {
           const sleepIcons = ['🌑', '🌒', '🌓', '🌔', '🌕'];
           return `
-            <div class="p-5 rounded-3xl bg-gradient-to-br from-twilight-950 via-twilight-900 to-indigo-950 text-white">
-              <div class="flex items-center gap-2 text-amber-200 text-xs font-semibold mb-4">
+            <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-twilight-950 via-twilight-900 to-indigo-950 text-white border border-indigo-400/20">
+              <div class="flex items-center gap-2 text-amber-200 text-xs font-semibold mb-3.5">
                 <i data-lucide="moon-star" class="w-4 h-4"></i>
                 <span>Nighttime Rest Log</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
                 ${SLEEP_LEVELS.map((opt, idx) => {
                   const isSelected = entry.sleep === opt;
+                  const pop = animClassFor(`sleep-${opt}`);
                   return `
                     <button type="button" onclick="selectTrackerField('sleep', '${opt}')"
-                      class="p-4 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 ${
+                      class="choice-btn ${pop} min-h-[56px] sm:min-h-[88px] p-3.5 sm:p-4 rounded-2xl border-2 flex sm:flex-col items-center justify-between sm:justify-center gap-2 ${
                         isSelected
-                          ? 'bg-amber-200 border-amber-300 text-twilight-950 font-bold shadow-lg scale-105'
-                          : 'bg-white/10 hover:bg-white/20 border-white/15 text-white'
+                          ? 'bg-amber-300 border-white text-twilight-950 font-extrabold shadow-xl ring-4 ring-amber-200/60'
+                          : 'bg-white/10 hover:bg-white/20 border-white/25 text-white'
                       }">
                       <span class="text-2xl">${sleepIcons[idx]}</span>
-                      <span class="text-xs font-semibold">${opt}</span>
+                      <span class="text-xs sm:text-sm font-bold">${isSelected ? '✓ ' : ''}${opt}</span>
                     </button>
                   `;
                 }).join('')}
@@ -2142,21 +2331,22 @@
         // PAGE 09: STEPS TRACKER
         case 'steps': {
           return `
-            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 sm:gap-3">
               ${STEPS_LEVELS.map((opt, idx) => {
                 const isSelected = entry.steps === opt;
                 const pct = (idx + 1) * 20;
+                const pop = animClassFor(`steps-${opt}`);
                 return `
                   <button type="button" onclick="selectTrackerField('steps', '${opt}')"
-                    class="p-4 rounded-2xl border-2 text-center transition-all flex flex-col items-center justify-between gap-2 ${
+                    class="choice-btn ${pop} p-3.5 sm:p-4 rounded-2xl border-2 text-center flex sm:flex-col items-center justify-between gap-2 ${
                       isSelected
-                        ? 'bg-orange-500 border-orange-600 text-white shadow-lg scale-105'
-                        : 'bg-white hover:bg-orange-50/60 border-slate-200 text-twilight-900'
+                        ? 'bg-orange-600 border-orange-950 text-white shadow-lg ring-4 ring-orange-200 font-bold'
+                        : 'bg-white hover:bg-orange-50/60 border-slate-300 text-twilight-950 shadow-sm'
                     }">
-                    <span class="text-2xl">👟</span>
-                    <span class="text-xs font-bold">${opt}</span>
-                    <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
-                      <div class="h-full ${isSelected ? 'bg-white' : 'bg-orange-400'}" style="width: ${pct}%"></div>
+                    <span class="text-xl sm:text-2xl">👟</span>
+                    <span class="text-xs sm:text-sm font-bold">${isSelected ? '✓ ' : ''}${opt}</span>
+                    <div class="w-20 sm:w-full h-2 rounded-full bg-black/15 overflow-hidden">
+                      <div class="h-full ${isSelected ? 'bg-amber-200' : 'bg-orange-500'}" style="width: ${pct}%"></div>
                     </div>
                   </button>
                 `;
@@ -2168,24 +2358,25 @@
         // PAGE 10: WEATHER TRACKER
         case 'weather': {
           const skyThemes = {
-            Sunny: 'from-amber-300 to-orange-400 text-twilight-950',
-            Cloudy: 'from-slate-400 to-slate-600 text-white',
-            Rainy: 'from-sky-600 to-indigo-800 text-white',
-            Thunder: 'from-twilight-950 to-purple-900 text-amber-200'
+            Sunny: 'from-amber-400 to-orange-500 text-twilight-950 ring-amber-200',
+            Cloudy: 'from-slate-600 to-slate-800 text-white ring-slate-300',
+            Rainy: 'from-sky-700 to-indigo-900 text-white ring-sky-200',
+            Thunder: 'from-twilight-950 to-purple-950 text-amber-200 ring-purple-300'
           };
           return `
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               ${WEATHER_LEVELS.map(w => {
                 const isSelected = entry.weather === w.label;
+                const pop = animClassFor(`weather-${w.label}`);
                 return `
                   <button type="button" onclick="selectTrackerField('weather', '${w.label}')"
-                    class="p-6 rounded-3xl border-2 transition-all flex flex-col items-center justify-center gap-2 ${
+                    class="choice-btn ${pop} min-h-[104px] p-5 sm:p-6 rounded-3xl border-2 flex flex-col items-center justify-center gap-1.5 ${
                       isSelected
-                        ? `bg-gradient-to-br ${skyThemes[w.label]} border-transparent shadow-xl scale-105 font-bold`
-                        : 'bg-white hover:bg-sky-50/70 border-slate-200 text-twilight-900'
+                        ? `bg-gradient-to-br ${skyThemes[w.label]} border-twilight-950 shadow-xl ring-4 font-bold`
+                        : 'bg-white hover:bg-sky-50/70 border-slate-300 text-twilight-950 shadow-sm'
                     }">
-                    <span class="text-4xl">${w.icon}</span>
-                    <span class="font-serif text-xl font-bold">${w.label}</span>
+                    <span class="text-3xl sm:text-4xl">${w.icon}</span>
+                    <span class="font-serif text-lg sm:text-xl font-bold">${isSelected ? '✓ ' : ''}${w.label}</span>
                   </button>
                 `;
               }).join('')}
@@ -2196,17 +2387,17 @@
         // PAGE 11: TEMPERATURE TRACKER
         case 'temperature': {
           return `
-            <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-amber-50 via-white to-sky-50 border border-amber-200/80 max-w-md mx-auto text-center">
+            <div class="p-5 sm:p-8 rounded-3xl bg-gradient-to-br from-amber-50 via-white to-sky-50 border-2 border-amber-200 max-w-md mx-auto text-center">
               <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-3 text-3xl shadow-inner">
                 🌡️
               </div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Enter Today’s Temperature</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Enter Today’s Temperature</label>
               <div class="flex items-center justify-center gap-2.5">
                 <input type="text" value="${escapeHTML(entry.temperature || '')}" placeholder="e.g., 27"
                   oninput="saveField('temperature', this.value)"
-                  class="w-36 px-4 py-3.5 rounded-2xl bg-white border-2 border-amber-200 text-center font-serif text-3xl font-bold text-twilight-900 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                  class="w-32 sm:w-36 px-4 py-3 rounded-2xl bg-white border-2 border-amber-300 text-center font-serif text-2xl sm:text-3xl font-bold text-twilight-950 focus:outline-none focus:ring-2 focus:ring-amber-400" />
                 <select onchange="saveField('tempUnit', this.value)"
-                  class="px-4 py-4 rounded-2xl bg-twilight-900 text-white text-base font-bold focus:outline-none">
+                  class="px-4 py-3.5 rounded-2xl bg-twilight-900 text-white text-base font-bold focus:outline-none">
                   <option value="°C" ${(entry.tempUnit || '°C') === '°C' ? 'selected' : ''}>°C</option>
                   <option value="°F" ${entry.tempUnit === '°F' ? 'selected' : ''}>°F</option>
                 </select>
@@ -2218,13 +2409,13 @@
         // PAGE 12: FOOD OF THE DAY
         case 'food': {
           return `
-            <div class="p-5 sm:p-6 rounded-3xl bg-lime-50/60 border border-lime-200/80">
-              <div class="flex items-center gap-2 text-lime-900 text-xs font-bold uppercase tracking-wider mb-3">
+            <div class="p-4 sm:p-6 rounded-3xl bg-lime-50/70 border-2 border-lime-200">
+              <div class="flex items-center gap-2 text-lime-950 text-xs font-bold uppercase tracking-wider mb-3">
                 <span>🍵 Today’s Nourishment Menu</span>
               </div>
               <textarea rows="6" placeholder="Write down breakfast, lunch, dinner, snacks, or comforting drinks you had today..."
                 oninput="saveField('food', this.value)"
-                class="w-full p-4 rounded-2xl bg-white border border-lime-200 text-sm leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-lime-400">${escapeHTML(entry.food || '')}</textarea>
+                class="w-full p-4 rounded-2xl bg-white border-2 border-lime-200 text-sm leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-lime-500">${escapeHTML(entry.food || '')}</textarea>
             </div>
           `;
         }
@@ -2232,18 +2423,19 @@
         // PAGE 13: MONEY SPENT
         case 'money': {
           return `
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               ${MONEY_BRACKETS.map(bracket => {
                 const isSelected = entry.money === bracket;
+                const pop = animClassFor(`money-${bracket}`);
                 return `
                   <button type="button" onclick="selectTrackerField('money', '${bracket}')"
-                    class="p-5 rounded-3xl border-2 text-center transition-all flex flex-col items-center justify-center gap-1.5 ${
+                    class="choice-btn ${pop} min-h-[82px] p-4 sm:p-5 rounded-3xl border-2 text-center flex flex-col items-center justify-center gap-1 ${
                       isSelected
-                        ? 'bg-emerald-600 border-emerald-700 text-white shadow-lg scale-[1.03]'
-                        : 'bg-white hover:bg-emerald-50/60 border-slate-200 text-twilight-900'
+                        ? 'bg-emerald-700 border-emerald-950 text-white shadow-lg ring-4 ring-emerald-200 font-bold'
+                        : 'bg-white hover:bg-emerald-50/60 border-slate-300 text-twilight-950 shadow-sm'
                     }">
-                    <span class="text-xl">🪙</span>
-                    <span class="font-serif text-2xl font-bold">${bracket}</span>
+                    <span class="text-xl">${isSelected ? '✓' : '🪙'}</span>
+                    <span class="font-serif text-xl sm:text-2xl font-bold">${bracket}</span>
                   </button>
                 `;
               }).join('')}
@@ -2251,28 +2443,28 @@
           `;
         }
 
-        // PAGE 14: MUSIC OF THE DAY (Vinyl Aesthetic + Top 3 Songs & Singers)
+        // PAGE 14: MUSIC OF THE DAY
         case 'music': {
           const music = entry.music || [{ title: '', singer: '' }, { title: '', singer: '' }, { title: '', singer: '' }];
           return `
-            <div class="space-y-3.5">
+            <div class="space-y-3">
               ${[0, 1, 2].map(i => `
-                <div class="p-4 rounded-2xl bg-gradient-to-r from-twilight-900 to-violet-950 text-white flex flex-col sm:flex-row sm:items-center gap-3.5 shadow-md">
-                  <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-slate-900 via-violet-700 to-amber-200 border-2 border-white/25 flex items-center justify-center shrink-0">
-                    <span class="w-3.5 h-3.5 rounded-full bg-twilight-950 border border-amber-200"></span>
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-twilight-900 to-violet-950 text-white flex flex-col sm:flex-row sm:items-center gap-3 shadow-md">
+                  <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-slate-900 via-violet-700 to-amber-200 border-2 border-white/25 flex items-center justify-center shrink-0">
+                    <span class="w-3 h-3 rounded-full bg-twilight-950 border border-amber-200"></span>
                   </div>
                   <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label class="block text-[10px] uppercase tracking-wider text-amber-200/80 mb-1">Track #${i + 1} Title</label>
+                      <label class="block text-[10px] uppercase tracking-wider text-amber-200/85 mb-1">Track #${i + 1} Title</label>
                       <input type="text" value="${escapeHTML(music[i]?.title || '')}" placeholder="Song title..."
                         oninput="saveMusic(${i}, 'title', this.value)"
-                        class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-amber-300" />
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/25 text-sm text-white placeholder-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-amber-300" />
                     </div>
                     <div>
-                      <label class="block text-[10px] uppercase tracking-wider text-amber-200/80 mb-1">Singer / Artist</label>
+                      <label class="block text-[10px] uppercase tracking-wider text-amber-200/85 mb-1">Singer / Artist</label>
                       <input type="text" value="${escapeHTML(music[i]?.singer || '')}" placeholder="Artist name..."
                         oninput="saveMusic(${i}, 'singer', this.value)"
-                        class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-amber-300" />
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/25 text-sm text-white placeholder-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-amber-300" />
                     </div>
                   </div>
                 </div>
@@ -2284,13 +2476,13 @@
         // PAGE 15: HIGHLIGHT OF THE DAY
         case 'highlight': {
           return `
-            <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-rose-50/50 border border-amber-200">
-              <div class="flex items-center gap-2 text-amber-900 font-serif text-lg font-bold mb-2">
+            <div class="p-4 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-rose-50/50 border-2 border-amber-200">
+              <div class="flex items-center gap-2 text-amber-950 font-serif text-lg font-bold mb-2">
                 <span>🌅 Golden Moment of the Day</span>
               </div>
               <textarea rows="6" placeholder="Write your favorite part of today, no matter how quiet or small..."
                 oninput="saveField('highlight', this.value)"
-                class="w-full p-4 rounded-2xl bg-white/90 border border-amber-200/90 text-sm leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">${escapeHTML(entry.highlight || '')}</textarea>
+                class="w-full p-4 rounded-2xl bg-white border-2 border-amber-200 text-sm leading-relaxed text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">${escapeHTML(entry.highlight || '')}</textarea>
             </div>
           `;
         }
@@ -2306,10 +2498,10 @@
             '5. What would you like to let go of?'
           ];
           return `
-            <div class="space-y-4">
+            <div class="space-y-3.5">
               ${prompts.map((qText, idx) => `
-                <div class="p-4 rounded-2xl bg-white/95 border border-indigo-100 shadow-sm">
-                  <label class="block text-sm font-bold text-twilight-900 mb-1.5">${qText}</label>
+                <div class="p-4 rounded-2xl bg-white border-2 border-indigo-100 shadow-sm">
+                  <label class="block text-sm font-bold text-twilight-950 mb-1.5">${qText}</label>
                   <textarea rows="2" placeholder="Write gently..."
                     oninput="saveQuestion(${idx}, this.value)"
                     class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-300 resize-none">${escapeHTML(qs[idx] || '')}</textarea>
@@ -2322,54 +2514,73 @@
         // PAGE 17: NOTE
         case 'note': {
           return `
-            <div class="rounded-3xl border border-amber-200/90 overflow-hidden shadow-inner">
-              <div class="bg-amber-100/70 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-amber-950 flex items-center justify-between">
+            <div class="rounded-3xl border-2 border-amber-200 overflow-hidden shadow-inner">
+              <div class="bg-amber-100/80 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-amber-950 flex items-center justify-between">
                 <span>✍️ Unfiltered Thoughts</span>
                 <span>Auto-saved</span>
               </div>
               <textarea rows="9" placeholder="Pour whatever else is on your mind onto this page..."
                 oninput="saveField('note', this.value)"
-                class="w-full p-5 envelope-paper text-sm text-slate-800 focus:outline-none">${escapeHTML(entry.note || '')}</textarea>
+                class="w-full p-4 sm:p-5 envelope-paper text-sm text-slate-800 focus:outline-none">${escapeHTML(entry.note || '')}</textarea>
             </div>
           `;
         }
 
-        // PAGE 18: A YEAR IN COLOR
+        // PAGE 18: A YEAR IN COLOR (Revision #5: Interactive & Functional)
         case 'yearColor': {
           const entries = user.entries || {};
-          const coloredDates = Object.keys(entries).filter(d => entries[d].yearColor).sort();
+          const coloredDates = Object.keys(entries).filter(d => entries[d] && entries[d].yearColor).sort();
+          const selectedColorObj = YEAR_COLORS.find(c => c.colorName === entry.yearColor);
+
           return `
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+            <div class="mb-3 px-1 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-700">Tap a color swatch to paint today’s sky:</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full ${
+                selectedColorObj ? 'bg-twilight-900 text-amber-200' : 'bg-slate-200 text-slate-600'
+              }">
+                ${selectedColorObj ? `Selected: ${selectedColorObj.colorName} (${selectedColorObj.mood})` : 'No color selected yet'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
               ${YEAR_COLORS.map(c => {
                 const isSelected = entry.yearColor === c.colorName;
+                const pop = animClassFor(`yearColor-${c.colorName}`);
                 return `
                   <button type="button" onclick="selectYearColor('${c.colorName}')"
-                    class="p-4 rounded-2xl border-2 transition-all flex items-center gap-3 ${
+                    class="choice-btn ${pop} min-h-[64px] p-4 rounded-2xl border-2 flex items-center justify-between gap-3 ${
                       isSelected
-                        ? `bg-white border-twilight-900 ring-4 ${c.ringClass} shadow-md font-bold scale-[1.02]`
-                        : 'bg-white/90 hover:bg-white border-slate-200 text-slate-700'
+                        ? c.activeCard
+                        : 'bg-white hover:bg-slate-50 border-slate-300 text-slate-800 shadow-sm'
                     }">
-                    <span class="w-8 h-8 rounded-full ${c.bgClass} shrink-0 shadow-md"></span>
-                    <div class="text-left">
-                      <div class="text-sm font-bold text-twilight-900">${c.colorName}</div>
-                      <div class="text-xs text-slate-500">${c.mood}</div>
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-full ${c.bgClass} shrink-0 shadow-md border-2 border-white"></span>
+                      <div class="text-left">
+                        <div class="text-sm font-bold">${isSelected ? '✓ ' : ''}${c.colorName}</div>
+                        <div class="text-xs ${isSelected ? 'opacity-90' : 'text-slate-500'}">${c.mood}</div>
+                      </div>
                     </div>
+                    ${isSelected ? '<span class="text-xs font-extrabold uppercase">Active</span>' : ''}
                   </button>
                 `;
               }).join('')}
             </div>
 
-            <div class="p-4 rounded-2xl bg-white/90 border border-slate-200">
+            <div class="p-4 rounded-2xl bg-white border-2 border-slate-200 shadow-sm">
               <div class="flex items-center justify-between mb-2.5">
-                <span class="text-xs font-bold text-twilight-900">Your Year in Color Mosaic</span>
-                <span class="text-xs font-semibold text-indigo-700">${coloredDates.length} day${coloredDates.length === 1 ? '' : 's'} colored</span>
+                <span class="text-xs font-bold text-twilight-950">Your Year in Color Mosaic</span>
+                <span class="text-xs font-bold text-indigo-700">${coloredDates.length} day${coloredDates.length === 1 ? '' : 's'} colored</span>
               </div>
               <div class="flex flex-wrap gap-2">
                 ${coloredDates.length === 0
-                  ? '<span class="text-xs text-slate-400">Select a color above to paint today’s tile!</span>'
+                  ? '<span class="text-xs text-slate-500">Tap any color above to paint today’s tile!</span>'
                   : coloredDates.map(d => {
                       const cObj = YEAR_COLORS.find(x => x.colorName === entries[d].yearColor);
-                      return `<button type="button" onclick="changeJournalDate('${d}')" title="${d}: ${entries[d].yearColor}" class="unlock-exempt w-7 h-7 rounded-lg ${cObj ? cObj.bgClass : 'bg-slate-300'} shadow-sm hover:scale-110 transition"></button>`;
+                      const isCurrentDay = d === activeDate;
+                      return `<button type="button" onclick="changeJournalDate('${d}')" title="${d}: ${entries[d].yearColor}"
+                        class="unlock-exempt w-8 h-8 rounded-xl ${cObj ? cObj.bgClass : 'bg-slate-300'} ${
+                          isCurrentDay ? 'ring-3 ring-twilight-950 scale-110' : 'border border-white'
+                        } shadow-sm hover:scale-110 transition"></button>`;
                     }).join('')
                 }
               </div>
@@ -2383,20 +2594,21 @@
           return `
             <div class="flex items-center justify-between mb-3 px-1">
               <span class="text-xs font-semibold text-slate-600">Tap any square to stamp your self-care win</span>
-              <span class="px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-bold">${completed.length} / 16 Stamped</span>
+              <span class="px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-950 text-xs font-bold">${completed.length} / 16 Stamped</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               ${BINGO_TILES.map((text, idx) => {
                 const isDone = completed.includes(idx);
+                const pop = animClassFor(`bingo-${idx}`);
                 return `
                   <button type="button" onclick="toggleBingoTile(${idx})"
-                    class="p-3.5 rounded-2xl border-2 text-left transition-all min-h-[82px] flex flex-col justify-between ${
+                    class="choice-btn ${pop} p-3.5 rounded-2xl border-2 text-left min-h-[86px] flex flex-col justify-between ${
                       isDone
-                        ? 'bg-gradient-to-br from-indigo-600 to-twilight-900 border-indigo-700 text-white shadow-md'
-                        : 'bg-white hover:bg-indigo-50/70 border-slate-200 text-slate-700'
+                        ? 'bg-gradient-to-br from-indigo-700 to-twilight-950 border-twilight-950 text-white shadow-lg ring-2 ring-amber-300'
+                        : 'bg-white hover:bg-indigo-50/70 border-slate-300 text-slate-800 shadow-sm'
                     }">
-                    <span class="text-[10px] font-bold uppercase tracking-wider ${isDone ? 'text-amber-300' : 'text-slate-400'}">
-                      ${isDone ? '★ Stamped' : `Tile #${idx + 1}`}
+                    <span class="text-[10px] font-bold uppercase tracking-wider ${isDone ? 'text-amber-300' : 'text-slate-500'}">
+                      ${isDone ? '✓ Stamped ★' : `Tile #${idx + 1}`}
                     </span>
                     <span class="text-xs font-semibold leading-snug mt-1">${text}</span>
                   </button>
@@ -2406,35 +2618,35 @@
           `;
         }
 
-        // PAGE 20: MOVIES RATINGS (Cinema Ticket Stub Aesthetic)
+        // PAGE 20: MOVIES RATINGS
         case 'movies': {
           const movies = entry.movies || [];
           return `
-            <div class="p-4 rounded-2xl bg-purple-50/80 border border-purple-200 flex flex-col sm:flex-row gap-2.5 mb-4">
+            <div class="p-4 rounded-2xl bg-purple-50 border-2 border-purple-200 flex flex-col sm:flex-row gap-2.5 mb-4">
               <input id="movie-title-input" type="text" placeholder="Movie title you watched..."
-                class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" />
-              <select id="movie-rating-input" class="px-3.5 py-2.5 rounded-xl bg-white border border-purple-200 text-sm font-semibold">
+                class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-purple-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" />
+              <select id="movie-rating-input" class="px-3.5 py-2.5 rounded-xl bg-white border border-purple-300 text-sm font-semibold">
                 <option value="5">⭐⭐⭐⭐⭐ (5)</option>
                 <option value="4">⭐⭐⭐⭐ (4)</option>
                 <option value="3">⭐⭐⭐ (3)</option>
                 <option value="2">⭐⭐ (2)</option>
                 <option value="1">⭐ (1)</option>
               </select>
-              <button type="button" onclick="addMovieRating()" class="px-5 py-2.5 rounded-xl bg-twilight-900 hover:bg-twilight-800 text-white text-xs font-bold transition">
+              <button type="button" onclick="addMovieRating()" class="choice-btn px-5 py-2.5 rounded-xl bg-twilight-900 hover:bg-twilight-800 text-white text-xs font-bold transition">
                 + Add Ticket
               </button>
             </div>
 
             <div class="space-y-2.5">
               ${movies.length === 0
-                ? '<p class="text-xs text-slate-400 text-center py-6">No movies rated on this date yet.</p>'
+                ? '<p class="text-xs text-slate-500 text-center py-6">No movies rated on this date yet.</p>'
                 : movies.map((m, idx) => `
-                    <div class="p-4 rounded-2xl bg-white border-2 border-dashed border-purple-200 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="p-4 rounded-2xl bg-white border-2 border-dashed border-purple-300 flex items-center justify-between gap-3 shadow-sm">
                       <div class="flex items-center gap-3">
                         <span class="text-2xl">🎟️</span>
                         <div>
-                          <div class="font-serif text-lg font-bold text-twilight-900">${escapeHTML(m.title)}</div>
-                          <div class="text-xs text-amber-500 font-bold">${'★'.repeat(m.rating)}<span class="text-slate-300">${'★'.repeat(5 - m.rating)}</span> <span class="text-slate-500 ml-1">(${m.rating}/5)</span></div>
+                          <div class="font-serif text-lg font-bold text-twilight-950">${escapeHTML(m.title)}</div>
+                          <div class="text-xs text-amber-500 font-bold">${'★'.repeat(m.rating)}<span class="text-slate-300">${'★'.repeat(5 - m.rating)}</span> <span class="text-slate-600 ml-1">(${m.rating}/5)</span></div>
                         </div>
                       </div>
                       <button type="button" onclick="removeMovieRating(${idx})" class="p-2 text-slate-400 hover:text-rose-600 rounded-xl">
@@ -2452,11 +2664,11 @@
           const st = entry.screenTime || [{ name: '', time: '' }, { name: '', time: '' }, { name: '', time: '' }];
           const medals = ['🥇 #1 Titan', '🥈 #2 Titan', '🥉 #3 Titan'];
           return `
-            <div class="space-y-3.5">
+            <div class="space-y-3">
               ${[0, 1, 2].map(i => `
-                <div class="p-4 rounded-2xl bg-white border border-cyan-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center gap-3">
-                  <span class="px-3 py-1.5 rounded-xl bg-cyan-50 text-cyan-900 text-xs font-bold shrink-0">${medals[i]}</span>
-                  <input type="text" value="${escapeHTML(st[i]?.name || '')}" placeholder="App name (e.g., TikTok, YouTube, Spotify)"
+                <div class="p-4 rounded-2xl bg-white border-2 border-cyan-200 shadow-sm flex flex-col sm:flex-row sm:items-center gap-3">
+                  <span class="px-3 py-1.5 rounded-xl bg-cyan-100 text-cyan-950 text-xs font-bold shrink-0 self-start sm:self-auto">${medals[i]}</span>
+                  <input type="text" value="${escapeHTML(st[i]?.name || '')}" placeholder="App name (e.g., TikTok, YouTube)"
                     oninput="saveScreenTime(${i}, 'name', this.value)"
                     class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
                   <input type="text" value="${escapeHTML(st[i]?.time || '')}" placeholder="Duration (e.g., 1h 45m)"
@@ -2471,45 +2683,44 @@
         // PAGE 22: LETTER FOR MY FUTURE SELF
         case 'futureLetter': {
           return `
-            <div class="p-5 sm:p-6 rounded-3xl bg-rose-50/60 border border-rose-200/90 space-y-4">
+            <div class="p-4 sm:p-6 rounded-3xl bg-rose-50/70 border-2 border-rose-200 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-serif text-lg font-bold text-rose-950 flex items-center gap-2">
                   <span>💌 Sealed Time-Capsule Letter</span>
                 </span>
                 <div class="flex items-center gap-2">
-                  <label class="text-xs font-semibold text-rose-900">Open on:</label>
+                  <label class="text-xs font-semibold text-rose-950">Open on:</label>
                   <input type="date" value="${entry.futureLetter?.openDate || ''}"
                     onchange="saveFutureLetter('openDate', this.value)"
-                    class="px-3 py-1.5 rounded-xl bg-white border border-rose-200 text-xs font-bold text-rose-950" />
+                    class="px-3 py-1.5 rounded-xl bg-white border border-rose-300 text-xs font-bold text-rose-950" />
                 </div>
               </div>
               <textarea rows="7" placeholder="Dear Future Me, when you open this letter..."
                 oninput="saveFutureLetter('text', this.value)"
-                class="w-full p-4 rounded-2xl envelope-paper border border-amber-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-300">${escapeHTML(entry.futureLetter?.text || '')}</textarea>
+                class="w-full p-4 rounded-2xl envelope-paper border-2 border-amber-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-300">${escapeHTML(entry.futureLetter?.text || '')}</textarea>
             </div>
           `;
         }
 
-        // PAGE 23: PIECES OF TODAY (Polaroid Frame + Visual Album)
+        // PAGE 23: PIECES OF TODAY
         case 'pieces': {
           const entries = user.entries || {};
-          const photoDates = Object.keys(entries).filter(d => entries[d].photoData).sort().reverse();
+          const photoDates = Object.keys(entries).filter(d => entries[d] && entries[d].photoData).sort().reverse();
           return `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               <div class="space-y-3">
-                <label class="flex flex-col items-center justify-center p-6 border-2 border-dashed border-indigo-300 hover:border-indigo-500 rounded-3xl bg-indigo-50/50 cursor-pointer transition text-center">
-                  <i data-lucide="camera" class="w-9 h-9 text-indigo-600 mb-2"></i>
-                  <span class="text-sm font-bold text-twilight-900">Choose Today’s Photo</span>
-                  <span class="text-xs text-slate-500 mt-0.5">Save one meaningful snapshot to your album</span>
+                <label class="flex flex-col items-center justify-center p-6 border-2 border-dashed border-indigo-400 hover:border-indigo-600 rounded-3xl bg-indigo-50/60 cursor-pointer transition text-center">
+                  <i data-lucide="camera" class="w-9 h-9 text-indigo-700 mb-2"></i>
+                  <span class="text-sm font-bold text-twilight-950">Choose Today’s Photo</span>
+                  <span class="text-xs text-slate-600 mt-0.5">Save one meaningful snapshot to your album</span>
                   <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
                 </label>
 
                 <input type="text" value="${escapeHTML(entry.photoCaption || '')}" placeholder="Write a memory caption for this photo..."
                   oninput="saveField('photoCaption', this.value)"
-                  class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+                  class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-300" />
               </div>
 
-              <!-- Polaroid Frame Preview -->
               <div class="polaroid-frame rounded-xl max-w-xs mx-auto w-full">
                 ${entry.photoData
                   ? `<img src="${entry.photoData}" alt="Piece of Today" class="w-full h-52 object-cover rounded-md" />`
@@ -2524,12 +2735,11 @@
               </div>
             </div>
 
-            <!-- Saved Album Strip -->
             <div class="pt-5 mt-5 border-t border-slate-200">
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">My Pieces Album (${photoDates.length} Photos)</h4>
               <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
                 ${photoDates.length === 0
-                  ? '<p class="col-span-full text-xs text-slate-400">Photos you upload across different days will collect here.</p>'
+                  ? '<p class="col-span-full text-xs text-slate-500">Photos you upload across different days will collect here.</p>'
                   : photoDates.map(d => `
                       <button type="button" onclick="changeJournalDate('${d}')" class="unlock-exempt group rounded-xl overflow-hidden border border-slate-200 aspect-square relative shadow-sm">
                         <img src="${entries[d].photoData}" alt="${d}" class="w-full h-full object-cover group-hover:scale-105 transition" />
@@ -2542,7 +2752,7 @@
           `;
         }
 
-        // PAGE 24: LOCK (No Calendar)
+        // PAGE 24: LOCK (Permanent Once Locked)
         case 'lock': {
           return `
             <div class="py-6 px-4 rounded-3xl bg-gradient-to-br from-twilight-950 via-twilight-900 to-indigo-950 text-white text-center shadow-xl">
@@ -2550,7 +2760,7 @@
                 <i data-lucide="${entry.locked ? 'lock' : 'unlock'}" class="w-7 h-7"></i>
               </div>
               <span class="text-[11px] uppercase tracking-widest text-amber-200/80">${formatNiceDate(activeDate)}</span>
-              <h3 class="font-serif text-3xl font-bold mt-1 mb-2">
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1 mb-2">
                 ${entry.locked ? 'This Entry is Permanently Sealed' : 'Ready to Seal This Entry?'}
               </h3>
               <p class="text-xs sm:text-sm text-indigo-200 max-w-md mx-auto mb-6 leading-relaxed">
@@ -2559,13 +2769,13 @@
                   : 'Once you are done reflecting across your pages, tap below to lock and protect this day’s journal entry. Once locked, it cannot be edited again.'}
               </p>
               ${entry.locked
-                ? `<button type="button" onclick="switchMainTab('history')" class="unlock-exempt inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-twilight-950 text-sm font-bold shadow-lg transition">
+                ? `<button type="button" onclick="switchMainTab('history')" class="unlock-exempt choice-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-twilight-950 text-sm font-bold shadow-lg transition">
                     <i data-lucide="calendar-heart" class="w-4 h-4"></i>
                     <span>View Answers in History</span>
                    </button>`
-                : `<button type="button" onclick="lockCurrentEntry()" class="unlock-exempt inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-twilight-950 text-sm font-bold shadow-lg transition">
+                : `<button type="button" onclick="lockCurrentEntry()" class="unlock-exempt choice-btn inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-twilight-950 text-sm font-bold shadow-lg transition">
                     <i data-lucide="lock" class="w-4 h-4"></i>
-                    <span>Lock & Seal Journal</span>
+                    <span>Lock &amp; Seal Journal</span>
                    </button>`
               }
             </div>
@@ -2573,12 +2783,13 @@
         }
       }
     }
-    // 24. Lock Entry (Permanent once locked)
+
     function lockCurrentEntry() {
       updateUserRecord(user => {
         if (!user.entries[activeDate]) user.entries[activeDate] = createEmptyEntry();
         user.entries[activeDate].locked = true;
       });
+      lastAnimatedKey = 'lock-done';
       renderCurrentNotebookPage();
       showToast('🔒 Today’s journal has been permanently sealed. You can view it in History.');
     }
@@ -2586,6 +2797,7 @@
     function saveMusic(index, key, value) {
       updateUserRecord(user => {
         const entry = user.entries[activeDate] || createEmptyEntry();
+        if (entry.locked) return;
         if (!entry.music) entry.music = [{ title: '', singer: '' }, { title: '', singer: '' }, { title: '', singer: '' }];
         entry.music[index][key] = value;
         user.entries[activeDate] = entry;
@@ -2595,6 +2807,7 @@
     function saveQuestion(index, value) {
       updateUserRecord(user => {
         const entry = user.entries[activeDate] || createEmptyEntry();
+        if (entry.locked) return;
         if (!entry.questions) entry.questions = ['', '', '', '', ''];
         entry.questions[index] = value;
         user.entries[activeDate] = entry;
@@ -2604,6 +2817,7 @@
     function saveScreenTime(index, key, value) {
       updateUserRecord(user => {
         const entry = user.entries[activeDate] || createEmptyEntry();
+        if (entry.locked) return;
         if (!entry.screenTime) entry.screenTime = [{ name: '', time: '' }, { name: '', time: '' }, { name: '', time: '' }];
         entry.screenTime[index][key] = value;
         user.entries[activeDate] = entry;
@@ -2613,6 +2827,7 @@
     function saveFutureLetter(key, value) {
       updateUserRecord(user => {
         const entry = user.entries[activeDate] || createEmptyEntry();
+        if (entry.locked) return;
         if (!entry.futureLetter) entry.futureLetter = { text: '', openDate: '' };
         entry.futureLetter[key] = value;
         user.entries[activeDate] = entry;
@@ -2620,18 +2835,29 @@
     }
 
     function selectRateDay(num) {
+      const entry = getEntry(activeDate);
+      if (entry.locked) return;
       saveField('rateDay', num);
+      lastAnimatedKey = `rateDay-${num}`;
       renderCurrentNotebookPage();
     }
 
     function selectTrackerField(fieldKey, value) {
+      const entry = getEntry(activeDate);
+      if (entry.locked) return;
       saveField(fieldKey, value);
+      lastAnimatedKey = `${fieldKey}-${value}`;
       renderCurrentNotebookPage();
     }
 
     function selectYearColor(colorName) {
+      const entry = getEntry(activeDate);
+      if (entry.locked) return;
       saveField('yearColor', colorName);
+      lastAnimatedKey = `yearColor-${colorName}`;
       renderCurrentNotebookPage();
+      const cObj = YEAR_COLORS.find(x => x.colorName === colorName);
+      showToast(`🎨 Painted ${formatNiceDate(activeDate)} with ${colorName} (${cObj?.mood || ''})`);
     }
 
     function toggleBingoTile(idx) {
@@ -2647,11 +2873,13 @@
           }
         }
       });
+      lastAnimatedKey = `bingo-${idx}`;
       renderCurrentNotebookPage();
     }
 
-    // 20. Movies Ratings
     function addMovieRating() {
+      const entry = getEntry(activeDate);
+      if (entry.locked) return;
       const titleInput = document.getElementById('movie-title-input');
       const ratingInput = document.getElementById('movie-rating-input');
       const title = titleInput.value.trim();
@@ -2662,28 +2890,31 @@
         return;
       }
 
-      updateUserRecord(user => {
-        const entry = user.entries[activeDate] || createEmptyEntry();
-        if (!entry.movies) entry.movies = [];
-        entry.movies.push({ title, rating });
-        user.entries[activeDate] = entry;
+      updateUserRecord(u => {
+        const e = u.entries[activeDate] || createEmptyEntry();
+        if (!e.movies) e.movies = [];
+        e.movies.push({ title, rating });
+        u.entries[activeDate] = e;
       });
 
       renderCurrentNotebookPage();
     }
 
     function removeMovieRating(index) {
-      updateUserRecord(user => {
-        const entry = user.entries[activeDate];
-        if (entry && entry.movies) {
-          entry.movies.splice(index, 1);
+      const entry = getEntry(activeDate);
+      if (entry.locked) return;
+      updateUserRecord(u => {
+        const e = u.entries[activeDate];
+        if (e && e.movies) {
+          e.movies.splice(index, 1);
         }
       });
       renderCurrentNotebookPage();
     }
 
-    // 23. Pieces of Today (Photo Upload)
     function handlePhotoUpload(e) {
+      const entry = getEntry(activeDate);
+      if (entry.locked) return;
       const file = e.target.files[0];
       if (!file) return;
 
@@ -2696,21 +2927,8 @@
       reader.readAsDataURL(file);
     }
 
-    // 24. Lock & Unlock Entry
-    function lockCurrentEntry() {
-      saveField('locked', true);
-      renderCurrentNotebookPage();
-      showToast('🔒 Today’s journal has been sealed safely.');
-    }
-
-    function unlockCurrentEntry() {
-      saveField('locked', false);
-      renderCurrentNotebookPage();
-      showToast('Journal unlocked for gentle edits.');
-    }
-
     // -----------------------------------------------------------------------
-    // 6. HISTORY & INSIGHTS (Interactive Calendar)
+    // 6. HISTORY & INSIGHTS
     // -----------------------------------------------------------------------
     function changeCalendarMonth(delta) {
       calendarViewDate.setMonth(calendarViewDate.getMonth() + delta);
@@ -2734,7 +2952,7 @@
 
       let cells = '';
       for (let i = 0; i < firstDayIndex; i++) {
-        cells += `<div class="h-14 sm:h-20 rounded-2xl bg-slate-50/40"></div>`;
+        cells += `<div class="h-12 sm:h-20 rounded-2xl bg-slate-50/40"></div>`;
       }
 
       for (let day = 1; day <= daysInMonth; day++) {
@@ -2747,7 +2965,7 @@
 
         cells += `
           <button type="button" onclick="selectHistoryDate('${dateStr}')"
-            class="h-14 sm:h-20 p-2 rounded-2xl border text-left transition-all flex flex-col justify-between relative ${
+            class="choice-btn h-12 sm:h-20 p-1.5 sm:p-2 rounded-2xl border text-left flex flex-col justify-between relative ${
               isSelected
                 ? 'bg-twilight-900 border-twilight-950 text-white shadow-md scale-[1.02]'
                 : hasData
@@ -2759,7 +2977,7 @@
               ${colorObj ? `<span class="w-2.5 h-2.5 rounded-full ${colorObj.bgClass} ring-2 ring-white"></span>` : ''}
             </div>
             <div class="flex items-center justify-between w-full">
-              <span class="text-sm">${moodObj ? moodObj.emoji : ''}</span>
+              <span class="text-xs sm:text-sm">${moodObj ? moodObj.emoji : ''}</span>
               ${entry?.rateDay ? `<span class="text-[10px] font-semibold ${isSelected ? 'text-amber-300' : 'text-amber-600'}">★${entry.rateDay}</span>` : ''}
             </div>
           </button>
@@ -2771,6 +2989,7 @@
 
     function selectHistoryDate(dateStr) {
       selectedHistoryDate = dateStr;
+      persistLiveSessionState();
       renderHistoryCalendar();
       renderHistoryDetail(dateStr);
     }
@@ -2783,7 +3002,7 @@
       const hasContent = entry && (
         entry.rateDay || entry.mood || entry.anxiety || entry.stress ||
         entry.energy || entry.health || entry.sleep || entry.steps ||
-        entry.weather || entry.food || entry.highlight || entry.note ||
+        entry.weather || entry.food || entry.highlight || entry.note || entry.yearColor ||
         (entry.questions && entry.questions.some(q => q.trim()))
       );
 
@@ -2824,7 +3043,7 @@
               <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Daily Insight Snapshot</span>
               ${entry.locked ? '<span class="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">🔒 Locked Entry</span>' : ''}
             </div>
-            <h3 class="font-serif text-3xl font-bold text-twilight-900">${formatNiceDate(dateStr)}</h3>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900">${formatNiceDate(dateStr)}</h3>
           </div>
           <button type="button" onclick="openDateInNotebook('${dateStr}')"
             class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold transition flex items-center gap-1.5">
@@ -2833,30 +3052,29 @@
           </button>
         </div>
 
-        <!-- Quick Vitals Grid -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
           <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-100">
             <div class="text-[11px] text-slate-500">Day Rating</div>
             <div class="text-base font-bold text-twilight-900">${entry.rateDay ? `${entry.rateDay} / 5 ★` : '—'}</div>
           </div>
           <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-100">
-            <div class="text-[11px] text-slate-500">Mood & Color</div>
-            <div class="text-base font-bold text-twilight-900">${entry.mood || '—'} ${entry.yearColor ? `(${entry.yearColor})` : ''}</div>
+            <div class="text-[11px] text-slate-500">Mood &amp; Color</div>
+            <div class="text-sm sm:text-base font-bold text-twilight-900">${entry.mood || '—'} ${entry.yearColor ? `(${entry.yearColor})` : ''}</div>
           </div>
           <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-100">
             <div class="text-[11px] text-slate-500">Anxiety / Stress</div>
             <div class="text-sm font-bold text-twilight-900">${entry.anxiety || '—'} / ${entry.stress || '—'}</div>
           </div>
           <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
-            <div class="text-[11px] text-slate-500">Sleep & Steps</div>
+            <div class="text-[11px] text-slate-500">Sleep &amp; Steps</div>
             <div class="text-sm font-bold text-twilight-900">${entry.sleep || '—'} • ${entry.steps || '—'}</div>
           </div>
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
-            <div class="text-[11px] text-slate-500">Energy & Health</div>
+            <div class="text-[11px] text-slate-500">Energy &amp; Health</div>
             <div class="text-sm font-bold text-twilight-900">${entry.energy || '—'} • ${entry.health || '—'}</div>
           </div>
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
-            <div class="text-[11px] text-slate-500">Weather & Temp</div>
+            <div class="text-[11px] text-slate-500">Weather &amp; Temp</div>
             <div class="text-sm font-bold text-twilight-900">${entry.weather || '—'} ${entry.temperature ? `${entry.temperature}${entry.tempUnit}` : ''}</div>
           </div>
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
@@ -2869,7 +3087,6 @@
           </div>
         </div>
 
-        <!-- Written Reflections -->
         <div class="space-y-4">
           ${entry.highlight ? `
             <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/70">
@@ -2926,15 +3143,17 @@
 
     function openDateInNotebook(dateStr) {
       activeDate = dateStr;
+      persistLiveSessionState();
       switchMainTab('notebook');
-      openJournalNotebook(1); // Open directly to Page 2 (Rate My Day) for that date
+      openJournalNotebook(1);
     }
 
     // -----------------------------------------------------------------------
-    // 7. SETTINGS (Profile Edit, Reset Data with Password, Log Out)
+    // 7. SETTINGS
     // -----------------------------------------------------------------------
     function renderSettingsForm() {
       const user = getUserRecord();
+      if (!user) return;
       const p = user.profile || {};
       document.getElementById('settings-username-badge').textContent = `@${currentUser}`;
       document.getElementById('set-fullname').value = p.fullName || '';
@@ -2965,7 +3184,6 @@
         user.profile = updatedProfile;
       });
 
-      // Immediately update closed cover & "About Me" in the Journal Notebook
       updateClosedCoverDetails();
       if (isNotebookOpen && currentNotebookPage === 0) {
         renderCurrentNotebookPage();
@@ -2998,7 +3216,9 @@
 
     function handleLogout() {
       localStorage.removeItem(STORAGE_SESSION_KEY);
+      localStorage.removeItem(STORAGE_DRAFT_STATE_KEY);
       currentUser = null;
+      closeMobileMenu();
       document.getElementById('login-username').value = '';
       document.getElementById('login-password').value = '';
       showScreen('screen-auth');
@@ -3006,7 +3226,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 8. UTILITY HELPERS (Toast & Formatting)
+    // 8. UTILITY HELPERS
     // -----------------------------------------------------------------------
     function showToast(message) {
       const container = document.getElementById('toast-container');
@@ -3019,7 +3239,7 @@
         toast.style.opacity = '0';
         toast.style.transition = 'opacity 0.35s ease';
         setTimeout(() => toast.remove(), 350);
-      }, 3200);
+      }, 3000);
     }
 
     function formatNiceDate(isoDate) {

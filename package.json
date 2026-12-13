@@ -1,0 +1,24 @@
+{
+  "name": "serein",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kyslerchasm/Serein.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kyslerchasm/Serein/issues"
+  },
+  "homepage": "https://github.com/kyslerchasm/Serein#readme",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

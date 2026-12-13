@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "serein-api",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "serein-db",
+     "database_id": "289e505c-adeb-4e53-b017-b977c93769f8"
+    }
+  ]
+}
