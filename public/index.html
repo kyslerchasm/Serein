@@ -44,7 +44,6 @@
   </script>
 
   <style>
-    /* Custom Calming Animations & Styles */
     body {
       background: linear-gradient(155deg, #131629 0%, #1e2342 42%, #312c51 76%, #4a354f 100%);
       background-attachment: fixed;
@@ -53,7 +52,6 @@
       -webkit-tap-highlight-color: rgba(246, 173, 123, 0.25);
     }
 
-    /* Falling Serein Raindrops Animation */
     .rain-container {
       position: fixed;
       inset: 0;
@@ -72,26 +70,20 @@
     }
 
     @keyframes fall {
-      0% {
-        transform: translateY(-20px) translateX(0);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.7;
-      }
-      85% {
-        opacity: 0.5;
-      }
-      100% {
-        transform: translateY(105vh) translateX(-14px);
-        opacity: 0;
-      }
+      0% { transform: translateY(-20px) translateX(0); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(105vh) translateX(-14px); opacity: 0; }
     }
 
-    /* SVG Logo Draw & Gentle Float Animations */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-7px); }
+    }
+
+    @keyframes notebookFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
     }
 
     @keyframes pulseGlow {
@@ -107,30 +99,62 @@
     }
 
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Interactive Selection Pop & Pulse Animation (Revision #4) */
     @keyframes selectPop {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55);
-      }
-      55% {
-        transform: scale(1.045);
-        box-shadow: 0 0 0 8px rgba(99, 102, 241, 0);
-      }
-      100% {
-        transform: scale(1.02);
-        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
-      }
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55); }
+      55% { transform: scale(1.045); box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+      100% { transform: scale(1.02); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    }
+
+    /* 10-second welcome ad-style intro stages */
+    @keyframes welcomeStageReveal {
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+      18%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .welcome-step-1 {
+      animation: welcomeStageReveal 10s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+    }
+
+    .welcome-step-2 {
+      opacity: 0;
+      animation: welcomeStageReveal 10s cubic-bezier(0.22, 1, 0.36, 1) 2.5s both;
+    }
+
+    .welcome-step-3 {
+      opacity: 0;
+      animation: welcomeStageReveal 10s cubic-bezier(0.22, 1, 0.36, 1) 5.5s both;
+    }
+
+    .welcome-enter-cta {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.96);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .welcome-enter-cta.is-ready {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Wrong login shake animation */
+    @keyframes loginShake {
+      0%, 100% { transform: translateX(0); }
+      14% { transform: translateX(-11px); }
+      28% { transform: translateX(10px); }
+      42% { transform: translateX(-9px); }
+      56% { transform: translateX(8px); }
+      70% { transform: translateX(-5px); }
+      84% { transform: translateX(4px); }
+    }
+
+    .login-shake-anim {
+      animation: loginShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97);
     }
 
     .choice-selected {
@@ -143,33 +167,14 @@
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .choice-btn:active {
-      transform: scale(0.95);
-    }
+    .choice-btn:active { transform: scale(0.95); }
+    .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+    .animate-glow { animation: pulseGlow 4s ease-in-out infinite; }
+    .animate-drip-1 { animation: drip 2.4s ease-in infinite; }
+    .animate-drip-2 { animation: drip 2.9s ease-in 0.8s infinite; }
+    .animate-drip-3 { animation: drip 2.6s ease-in 1.5s infinite; }
+    .screen-fade { animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    .animate-float {
-      animation: floatSlow 5s ease-in-out infinite;
-    }
-
-    .animate-glow {
-      animation: pulseGlow 4s ease-in-out infinite;
-    }
-
-    .animate-drip-1 {
-      animation: drip 2.4s ease-in infinite;
-    }
-    .animate-drip-2 {
-      animation: drip 2.9s ease-in 0.8s infinite;
-    }
-    .animate-drip-3 {
-      animation: drip 2.6s ease-in 1.5s infinite;
-    }
-
-    .screen-fade {
-      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Soft Paper Card Texture & Elevation */
     .sanctuary-card {
       background: rgba(253, 252, 250, 0.96);
       backdrop-filter: blur(12px);
@@ -177,7 +182,6 @@
       box-shadow: 0 12px 32px -8px rgba(15, 18, 38, 0.28);
     }
 
-    /* Envelope Styling for Future Self Letter */
     .envelope-paper {
       background-color: #fcf9f2;
       background-image: repeating-linear-gradient(
@@ -189,7 +193,6 @@
       padding-top: 6px;
     }
 
-    /* 3D Tactile Closed Notebook Cover */
     .notebook-cover-3d {
       background: linear-gradient(145deg, #21264a 0%, #2d2852 48%, #3c2a4d 100%);
       box-shadow:
@@ -197,18 +200,17 @@
         inset 3px 0 8px rgba(255, 255, 255, 0.14),
         inset -4px 0 12px rgba(0, 0, 0, 0.45);
       border: 1.5px solid rgba(251, 207, 156, 0.32);
+      animation: notebookFloat 4.2s ease-in-out infinite;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
     .notebook-cover-3d:hover {
-      transform: translateY(-6px) rotate(-0.75deg) scale(1.01);
       box-shadow:
         -16px 24px 44px rgba(10, 12, 28, 0.68),
-        0 0 36px rgba(246, 173, 123, 0.18),
+        0 0 36px rgba(246, 173, 123, 0.22),
         inset 3px 0 10px rgba(255, 255, 255, 0.2);
     }
 
-    /* Realistic Lined & Dotted Notebook Sheet */
     .notebook-sheet {
       background-color: #fdfbf7;
       background-image:
@@ -221,7 +223,6 @@
       border: 1px solid #e6dfd3;
     }
 
-    /* Cellphone Adjustments (Revisions #1 & #6) */
     @media (max-width: 767px) {
       .notebook-sheet {
         background-image: radial-gradient(#e0d8ca 1px, transparent 1px);
@@ -230,33 +231,41 @@
         padding: 16px;
         min-height: 440px;
       }
-
       .notebook-cover-3d {
         border-radius: 24px;
         padding: 20px 18px;
       }
-
       .sanctuary-card {
         border-radius: 22px;
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .notebook-cover-3d,
+      .welcome-step-1,
+      .welcome-step-2,
+      .welcome-step-3,
+      .login-shake-anim {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .welcome-enter-cta {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: none !important;
+      }
+    }
+
     @keyframes pageTurnIn {
-      0% {
-        opacity: 0;
-        transform: perspective(1200px) rotateY(-6deg) translateX(14px);
-      }
-      100% {
-        opacity: 1;
-        transform: perspective(1200px) rotateY(0deg) translateX(0);
-      }
+      0% { opacity: 0; transform: perspective(1200px) rotateY(-6deg) translateX(14px); }
+      100% { opacity: 1; transform: perspective(1200px) rotateY(0deg) translateX(0); }
     }
 
     .page-turn-anim {
       animation: pageTurnIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Polaroid Photo Card */
     .polaroid-frame {
       background: #ffffff;
       padding: 12px 12px 26px 12px;
@@ -265,27 +274,13 @@
       transform: rotate(-1.2deg);
       transition: transform 0.3s ease;
     }
-    .polaroid-frame:hover {
-      transform: rotate(0deg) scale(1.01);
-    }
+    .polaroid-frame:hover { transform: rotate(0deg) scale(1.01); }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgba(19, 22, 41, 0.3);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(184, 181, 255, 0.35);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(184, 181, 255, 0.55);
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(19, 22, 41, 0.3); }
+    ::-webkit-scrollbar-thumb { background: rgba(184, 181, 255, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(184, 181, 255, 0.55); }
 
-    /* Locked State Overlay Helper */
     .journal-locked input:not(.unlock-exempt),
     .journal-locked textarea:not(.unlock-exempt),
     .journal-locked select:not(.unlock-exempt),
@@ -297,78 +292,91 @@
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-indigo-200 selection:text-indigo-950">
 
-  <!-- Ambient Twilight Rain Backdrop -->
   <div id="rain-backdrop" class="rain-container"></div>
-
-  <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 flex flex-col gap-2 max-w-sm sm:w-full pointer-events-none"></div>
 
   <!-- =====================================================================
-       1. WELCOME SCREEN ANIMATION
+       1. WELCOME SCREEN (10-SECOND INTRO SEQUENCE BEFORE ENTER BUTTON)
   ====================================================================== -->
   <section id="screen-welcome" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-8 text-center text-white screen-fade">
     <div class="max-w-xl mx-auto flex flex-col items-center">
-      <!-- Animated Custom SVG Logo: Letter S + Sunset Horizon + Falling Fine Rain -->
-      <div class="relative mb-6 animate-float">
-        <div class="absolute inset-0 rounded-full bg-amber-300/20 blur-2xl animate-glow"></div>
-        <svg width="148" height="148" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 drop-shadow-2xl">
-          <defs>
-            <linearGradient id="sunsetCircle" x1="30" y1="20" x2="130" y2="140" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2b315e" />
-              <stop offset="55%" stop-color="#4e4376" />
-              <stop offset="100%" stop-color="#f6ad7b" />
-            </linearGradient>
-            <linearGradient id="sRibbon" x1="55" y1="35" x2="105" y2="125" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fff8ef" />
-              <stop offset="50%" stop-color="#e4e2ff" />
-              <stop offset="100%" stop-color="#ffd5b8" />
-            </linearGradient>
-            <linearGradient id="sunGlow" x1="80" y1="95" x2="80" y2="140" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffd2a6" stop-opacity="0.9" />
-              <stop offset="100%" stop-color="#f79d7e" stop-opacity="0.1" />
-            </linearGradient>
-          </defs>
+      <!-- Stage 1: Animated Logo -->
+      <div class="welcome-step-1 relative mb-6">
+        <div class="animate-float">
+          <div class="absolute inset-0 rounded-full bg-amber-300/20 blur-2xl animate-glow"></div>
+          <svg width="148" height="148" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 drop-shadow-2xl">
+            <defs>
+              <linearGradient id="sunsetCircle" x1="30" y1="20" x2="130" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2b315e" />
+                <stop offset="55%" stop-color="#4e4376" />
+                <stop offset="100%" stop-color="#f6ad7b" />
+              </linearGradient>
+              <linearGradient id="sRibbon" x1="55" y1="35" x2="105" y2="125" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff8ef" />
+                <stop offset="50%" stop-color="#e4e2ff" />
+                <stop offset="100%" stop-color="#ffd5b8" />
+              </linearGradient>
+              <linearGradient id="sunGlow" x1="80" y1="95" x2="80" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffd2a6" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#f79d7e" stop-opacity="0.1" />
+              </linearGradient>
+            </defs>
 
-          <circle cx="80" cy="80" r="72" fill="url(#sunsetCircle)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
-          <path d="M22 108 C45 96, 115 96, 138 108 A68 68 0 0 1 22 108 Z" fill="url(#sunGlow)" />
-          <path d="M56 105 A24 24 0 0 1 104 105" stroke="#ffd8b8" stroke-width="2" stroke-linecap="round" opacity="0.85" />
-          <circle cx="44" cy="48" r="1.8" fill="#fff" opacity="0.85" />
-          <circle cx="118" cy="44" r="2.2" fill="#fde68a" opacity="0.9" />
-          <circle cx="124" cy="70" r="1.4" fill="#fff" opacity="0.7" />
-          <path d="M40 72 L42 76 L46 78 L42 80 L40 84 L38 80 L34 78 L38 76 Z" fill="#e4e2ff" opacity="0.75" />
-          <path d="M35 58 Q46 52 57 58" stroke="rgba(255,255,255,0.35)" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M102 60 Q114 54 125 60" stroke="rgba(255,255,255,0.35)" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M98 46 C98 36, 62 35, 62 53 C62 71, 102 69, 102 90 C102 109, 60 110, 60 95"
-                stroke="url(#sRibbon)" stroke-width="7.5" stroke-linecap="round" fill="none" />
-          <path d="M98 46 C104 46, 106 52, 101 55" stroke="#ffd8b8" stroke-width="2" stroke-linecap="round" />
+            <circle cx="80" cy="80" r="72" fill="url(#sunsetCircle)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+            <path d="M22 108 C45 96, 115 96, 138 108 A68 68 0 0 1 22 108 Z" fill="url(#sunGlow)" />
+            <path d="M56 105 A24 24 0 0 1 104 105" stroke="#ffd8b8" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+            <circle cx="44" cy="48" r="1.8" fill="#fff" opacity="0.85" />
+            <circle cx="118" cy="44" r="2.2" fill="#fde68a" opacity="0.9" />
+            <circle cx="124" cy="70" r="1.4" fill="#fff" opacity="0.7" />
+            <path d="M40 72 L42 76 L46 78 L42 80 L40 84 L38 80 L34 78 L38 76 Z" fill="#e4e2ff" opacity="0.75" />
+            <path d="M35 58 Q46 52 57 58" stroke="rgba(255,255,255,0.35)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M102 60 Q114 54 125 60" stroke="rgba(255,255,255,0.35)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M98 46 C98 36, 62 35, 62 53 C62 71, 102 69, 102 90 C102 109, 60 110, 60 95"
+                  stroke="url(#sRibbon)" stroke-width="7.5" stroke-linecap="round" fill="none" />
+            <path d="M98 46 C104 46, 106 52, 101 55" stroke="#ffd8b8" stroke-width="2" stroke-linecap="round" />
 
-          <g class="animate-drip-1">
-            <path d="M52 84 C52 84, 49 89, 52 91 C55 89, 52 84, 52 84 Z" fill="#e4e2ff" />
-            <line x1="52" y1="73" x2="52" y2="80" stroke="#e4e2ff" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
-          </g>
-          <g class="animate-drip-2">
-            <path d="M80 113 C80 113, 77 118, 80 120 C83 118, 80 113, 80 113 Z" fill="#fff3e6" />
-            <line x1="80" y1="102" x2="80" y2="109" stroke="#fff3e6" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
-          </g>
-          <g class="animate-drip-3">
-            <path d="M109 88 C109 88, 106 93, 109 95 C112 93, 109 88, 109 88 Z" fill="#e4e2ff" />
-            <line x1="109" y1="77" x2="109" y2="84" stroke="#e4e2ff" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
-          </g>
-        </svg>
+            <g class="animate-drip-1">
+              <path d="M52 84 C52 84, 49 89, 52 91 C55 89, 52 84, 52 84 Z" fill="#e4e2ff" />
+              <line x1="52" y1="73" x2="52" y2="80" stroke="#e4e2ff" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+            </g>
+            <g class="animate-drip-2">
+              <path d="M80 113 C80 113, 77 118, 80 120 C83 118, 80 113, 80 113 Z" fill="#fff3e6" />
+              <line x1="80" y1="102" x2="80" y2="109" stroke="#fff3e6" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+            </g>
+            <g class="animate-drip-3">
+              <path d="M109 88 C109 88, 106 93, 109 95 C112 93, 109 88, 109 88 Z" fill="#e4e2ff" />
+              <line x1="109" y1="77" x2="109" y2="84" stroke="#e4e2ff" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+            </g>
+          </svg>
+        </div>
       </div>
 
-      <span class="uppercase tracking-[0.3em] text-[11px] sm:text-xs text-amber-200/90 font-medium mb-2">Your Gentle Digital Sanctuary</span>
-      <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-[0.18em] text-white drop-shadow-md mb-4">
-        SEREIN
-      </h1>
-      <p class="font-serif italic tracking-normal [word-spacing:0.18em] text-lg sm:text-2xl text-indigo-100/90 max-w-md leading-relaxed mb-9">
+      <!-- Stage 2: App Name -->
+      <div class="welcome-step-2">
+        <span class="block uppercase tracking-[0.3em] text-[11px] sm:text-xs text-amber-200/90 font-medium mb-2">Your Gentle Digital Sanctuary</span>
+        <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-[0.18em] text-white drop-shadow-md mb-4">
+          SEREIN
+        </h1>
+      </div>
+
+      <!-- Stage 3: Tagline -->
+      <p class="welcome-step-3 font-serif italic tracking-normal [word-spacing:0.18em] text-lg sm:text-2xl text-indigo-100/90 max-w-md leading-relaxed mb-9">
         “a fine rain falling from a clear sky just after sunset”
       </p>
 
-      <button type="button" onclick="enterAuthFromWelcome()" class="group inline-flex items-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-amber-200/25 via-white/20 to-indigo-300/25 hover:from-amber-200/35 hover:to-indigo-300/35 border border-amber-200/45 text-white font-semibold text-base tracking-widest uppercase backdrop-blur-md transition-all duration-300 shadow-2xl hover:shadow-amber-200/20 hover:scale-105">
-        <span>Enter</span>
-        <i data-lucide="arrow-right" class="w-5 h-5 text-amber-200 transition-transform group-hover:translate-x-1.5"></i>
-      </button>
+      <!-- Appears after 10 seconds -->
+      <div class="flex flex-col items-center gap-3">
+        <button id="welcome-enter-btn" type="button" onclick="enterAuthFromWelcome()"
+          class="welcome-enter-cta group inline-flex items-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-amber-200/25 via-white/20 to-indigo-300/25 hover:from-amber-200/35 hover:to-indigo-300/35 border border-amber-200/45 text-white font-semibold text-base tracking-widest uppercase backdrop-blur-md shadow-2xl hover:shadow-amber-200/20 hover:scale-105">
+          <span>Enter</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-amber-200 transition-transform group-hover:translate-x-1.5"></i>
+        </button>
+
+        <button id="welcome-skip-btn" type="button" onclick="revealEnterButtonNow()"
+          class="text-[11px] uppercase tracking-widest text-indigo-200/65 hover:text-amber-200 transition">
+          Skip intro
+        </button>
+      </div>
     </div>
   </section>
 
@@ -376,7 +384,7 @@
        2. LOG IN / SIGN UP PAGE
   ====================================================================== -->
   <section id="screen-auth" class="hidden relative z-10 min-h-screen flex items-center justify-center px-4 py-8 screen-fade">
-    <div class="sanctuary-card relative w-full max-w-md rounded-3xl p-6 sm:p-9">
+    <div id="auth-card" class="sanctuary-card relative w-full max-w-md rounded-3xl p-6 sm:p-9">
       <button type="button" onclick="returnToWelcomeScreen()" title="Back to Welcome Screen" aria-label="Return to Welcome Screen"
         class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200/80 flex items-center justify-center transition-all">
         <i data-lucide="x" class="w-4 h-4"></i>
@@ -473,14 +481,14 @@
         </div>
 
         <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-twilight-900 to-indigo-800 hover:from-twilight-800 hover:to-indigo-700 text-white font-semibold text-sm shadow-lg transition-all mt-2">
-          Create Account & Continue
+          Create Account &amp; Continue
         </button>
       </form>
 
       <div class="mt-5 pt-4 border-t border-slate-200/80 text-center">
         <button type="button" onclick="openAboutModal()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-twilight-900 transition">
           <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-amber-600"></i>
-          <span>About Serein & Developer</span>
+          <span>About Serein &amp; Developer</span>
         </button>
       </div>
     </div>
@@ -491,7 +499,7 @@
     <div class="sanctuary-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 max-h-[88vh] overflow-y-auto screen-fade">
       <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Our Story & Mission</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-600">Our Story &amp; Mission</span>
           <h3 class="font-serif text-3xl font-bold text-twilight-900">About SEREIN</h3>
           <p class="font-serif italic text-sm text-slate-500">“A fine rain falling from a clear sky just after sunset.”</p>
         </div>
@@ -507,13 +515,13 @@
   <div id="modal-forgot" class="hidden fixed inset-0 z-50 bg-twilight-950/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="sanctuary-card w-full max-w-md rounded-3xl p-6 sm:p-8 screen-fade">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-serif text-2xl font-bold text-twilight-900">Reset Password</h3>
-        <button onclick="closeForgotModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
+        <h3 class="font-serif text-2xl font-bold text-twilight-900">Account Sign-In Help</h3>
+        <button type="button" onclick="closeForgotModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-        Enter your username below to set a new gentle password for your local Serein sanctuary.
+        Your Serein account is stored securely in your cloud sanctuary so you can sign in across devices. Double-check your username and password, or create a new account if needed.
       </p>
       <div id="forgot-msg" class="hidden mb-3 p-3 rounded-xl text-xs font-medium"></div>
       <form onsubmit="handleForgotPassword(event)" class="space-y-4">
@@ -522,23 +530,12 @@
           <input id="forgot-username" type="text" required placeholder="Your registered username"
             class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" />
         </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">New Password</label>
-          <div class="relative">
-            <input id="forgot-newpass" type="password" required minlength="4" placeholder="Enter new password"
-              class="w-full px-4 pr-11 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" />
-            <button type="button" onclick="togglePasswordVisibility('forgot-newpass', this)"
-              class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700">
-              <i data-lucide="eye" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
         <div class="flex gap-2 pt-2">
           <button type="button" onclick="closeForgotModal()" class="flex-1 py-2.5 rounded-2xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50">
-            Cancel
+            Close
           </button>
           <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-twilight-900 text-white text-sm font-semibold hover:bg-twilight-800">
-            Update Password
+            Use Username in Login
           </button>
         </div>
       </form>
@@ -546,7 +543,7 @@
   </div>
 
   <!-- =====================================================================
-       3. PERSONAL INFORMATION ONBOARDING FORM (After Sign Up)
+       3. PERSONAL INFORMATION ONBOARDING FORM
   ====================================================================== -->
   <section id="screen-onboarding" class="hidden relative z-10 min-h-screen flex items-center justify-center px-4 py-8 screen-fade">
     <div class="sanctuary-card w-full max-w-xl rounded-3xl p-6 sm:p-10">
@@ -653,13 +650,11 @@
   </section>
 
   <!-- =====================================================================
-       4, 5, 6. MAIN APPLICATION DASHBOARD
+       4. MAIN APPLICATION DASHBOARD
   ====================================================================== -->
   <div id="screen-dashboard" class="hidden relative z-10 min-h-screen pb-20">
-    <!-- Top Glass Navigation Bar -->
     <header class="sticky top-0 z-30 bg-twilight-950/85 backdrop-blur-xl border-b border-white/10 text-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 relative">
-        <!-- Brand -->
         <div class="flex items-center gap-2.5 sm:gap-3">
           <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-indigo-500/40 to-amber-300/30 border border-white/20 flex items-center justify-center font-serif text-lg sm:text-xl font-bold text-amber-200">
             S
@@ -675,7 +670,6 @@
           </div>
         </div>
 
-        <!-- Desktop Navigation Pills (md and up) -->
         <nav class="hidden md:flex items-center bg-white/10 p-1 rounded-2xl border border-white/10">
           <button onclick="switchMainTab('notebook')" id="nav-notebook" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-twilight-950 shadow-sm flex items-center gap-1.5">
             <i data-lucide="book-heart" class="w-4 h-4"></i>
@@ -683,7 +677,7 @@
           </button>
           <button onclick="switchMainTab('history')" id="nav-history" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
             <i data-lucide="calendar-heart" class="w-4 h-4"></i>
-            <span>History & Insights</span>
+            <span>History &amp; Insights</span>
           </button>
           <button onclick="switchMainTab('settings')" id="nav-settings" class="nav-pill px-4 py-2 rounded-xl text-sm font-medium transition-all text-indigo-100 hover:text-white flex items-center gap-1.5">
             <i data-lucide="settings" class="w-4 h-4"></i>
@@ -695,7 +689,7 @@
           </button>
         </nav>
 
-        <!-- Cellphone Single Menu Button (Revision #2: < 768px) -->
+        <!-- Cellphone Sanctuary Menu (High-Contrast Glass Surface) -->
         <div class="md:hidden relative">
           <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Open Dashboard Menu"
             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-amber-300 text-twilight-950 font-bold text-xs shadow-md active:scale-95 transition">
@@ -703,9 +697,9 @@
             <span>Menu</span>
           </button>
 
-          <!-- Popup Menu with All 4 Dashboard Options -->
-          <div id="mobile-menu-popup" class="hidden absolute right-0 mt-2.5 w-60 rounded-3xl bg-twilight-950/98 backdrop-blur-xl border border-white/20 shadow-2xl p-2 z-50 screen-fade">
-            <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-amber-200/75">
+          <div id="mobile-menu-popup" style="background: rgba(15, 19, 44, 0.98);"
+            class="hidden absolute right-0 mt-2.5 w-64 rounded-3xl backdrop-blur-xl border border-amber-200/30 shadow-2xl p-2.5 z-50 screen-fade">
+            <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-amber-200 border-b border-white/10 mb-1.5">
               Sanctuary Menu
             </div>
             <button type="button" onclick="selectMobileTab('notebook')" id="mnav-notebook"
@@ -714,18 +708,18 @@
               <span>Journal Notebook</span>
             </button>
             <button type="button" onclick="selectMobileTab('history')" id="mnav-history"
-              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-indigo-100 hover:bg-white/10 mb-1">
-              <i data-lucide="calendar-heart" class="w-4 h-4 shrink-0"></i>
+              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-white hover:bg-white/15 mb-1">
+              <i data-lucide="calendar-heart" class="w-4 h-4 shrink-0 text-amber-200"></i>
               <span>History &amp; Insights</span>
             </button>
             <button type="button" onclick="selectMobileTab('settings')" id="mnav-settings"
-              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-indigo-100 hover:bg-white/10 mb-1">
-              <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-white hover:bg-white/15 mb-1">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0 text-amber-200"></i>
               <span>Settings</span>
             </button>
             <button type="button" onclick="selectMobileTab('about')" id="mnav-about"
-              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-indigo-100 hover:bg-white/10">
-              <i data-lucide="heart-handshake" class="w-4 h-4 shrink-0"></i>
+              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-white hover:bg-white/15">
+              <i data-lucide="heart-handshake" class="w-4 h-4 shrink-0 text-amber-200"></i>
               <span>About Us</span>
             </button>
           </div>
@@ -733,15 +727,10 @@
       </div>
     </header>
 
-    <!-- Main Content Container -->
     <main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8">
 
-      <!-- ===============================================================
-           TAB A: JOURNAL NOTEBOOK
-      ================================================================ -->
+      <!-- TAB A: JOURNAL NOTEBOOK -->
       <div id="view-notebook" class="screen-fade">
-
-        <!-- STATE 1: CLOSED TACTILE JOURNAL NOTEBOOK ON DASHBOARD -->
         <div id="notebook-closed-view" class="flex flex-col items-center justify-center py-3 sm:py-8">
           <div class="text-center mb-5 sm:mb-6 max-w-lg px-2">
             <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 text-amber-200 border border-white/15 text-xs font-medium mb-2">
@@ -790,9 +779,7 @@
           </div>
         </div>
 
-        <!-- STATE 2: OPENED NOTEBOOK -->
         <div id="notebook-opened-view" class="hidden max-w-4xl mx-auto">
-
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 px-0.5">
             <button type="button" onclick="closeJournalNotebook()"
               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition">
@@ -803,7 +790,7 @@
             <div class="flex items-center gap-2">
               <span id="autosave-indicator" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-300/30 text-[11px] font-medium">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                <span>Auto-Saved</span>
+                <span>Synced &amp; Saved</span>
               </span>
               <span id="page-counter-pill" class="px-3 py-1.5 rounded-full bg-twilight-950/80 border border-white/15 text-amber-200 text-xs font-bold">
                 Page 1 of 24
@@ -817,7 +804,6 @@
           </div>
 
           <div id="active-notebook-sheet" class="notebook-sheet rounded-3xl sm:rounded-r-[32px] sm:rounded-l-2xl p-4 sm:p-9 sm:pl-14 relative min-h-[500px] flex flex-col justify-between page-turn-anim">
-
             <div class="hidden sm:flex flex-col justify-between py-10 absolute left-2.5 inset-y-0 pointer-events-none">
               <span class="w-4 h-2.5 rounded-full bg-slate-700/80 shadow-inner"></span>
               <span class="w-4 h-2.5 rounded-full bg-slate-700/80 shadow-inner"></span>
@@ -835,7 +821,6 @@
               <div id="notebook-page-body" class="space-y-4 sm:space-y-5"></div>
             </div>
 
-            <!-- Mobile-Friendly Bottom Page Turn Controls -->
             <div class="mt-7 pt-4 border-t border-slate-300/70 flex items-center justify-between gap-2.5">
               <button id="btn-prev-page" type="button" onclick="turnNotebookPage(-1)"
                 class="unlock-exempt choice-btn min-h-[44px] inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-2xl bg-slate-200/80 hover:bg-slate-300/80 disabled:opacity-40 disabled:pointer-events-none text-twilight-900 text-xs sm:text-sm font-bold transition">
@@ -869,31 +854,41 @@
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
           </div>
-
           <div id="toc-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto py-4 pr-1"></div>
         </div>
       </div>
 
-      <!-- ===============================================================
-           TAB B: HISTORY & INSIGHTS
-      ================================================================ -->
+      <!-- TAB B: HISTORY & INSIGHTS (WITH X BACK TO NOTEBOOK) -->
       <div id="view-history" class="hidden space-y-6 screen-fade">
         <div class="sanctuary-card rounded-3xl p-5 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900">History &amp; Emotional Insights</h2>
-              <p class="text-xs sm:text-sm text-slate-600">Tap any date on the calendar to revisit your thoughts, mood, and reflections.</p>
+            <div class="flex items-start justify-between sm:justify-start gap-3">
+              <div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900">History &amp; Emotional Insights</h2>
+                <p class="text-xs sm:text-sm text-slate-600">Tap any date on the calendar to revisit your thoughts, mood, and reflections.</p>
+              </div>
+              <button type="button" onclick="returnToJournalNotebookView()" title="Back to Journal Notebook" aria-label="Back to Journal Notebook"
+                class="sm:hidden w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center shrink-0 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
             </div>
 
-            <div class="flex items-center justify-between sm:justify-start gap-2 bg-slate-100 p-1.5 rounded-2xl">
-              <button type="button" onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl hover:bg-white text-slate-700 transition">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-              </button>
-              <span id="calendar-month-label" class="px-3 text-xs sm:text-sm font-bold text-twilight-900 min-w-[130px] text-center">
-                December 2026
-              </span>
-              <button type="button" onclick="changeCalendarMonth(1)" class="p-2 rounded-xl hover:bg-white text-slate-700 transition">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <div class="flex items-center justify-between sm:justify-start gap-2">
+              <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+                <button type="button" onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl hover:bg-white text-slate-700 transition">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <span id="calendar-month-label" class="px-3 text-xs sm:text-sm font-bold text-twilight-900 min-w-[125px] text-center">
+                  December 2026
+                </span>
+                <button type="button" onclick="changeCalendarMonth(1)" class="p-2 rounded-xl hover:bg-white text-slate-700 transition">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <button type="button" onclick="returnToJournalNotebookView()" title="Back to Journal Notebook" aria-label="Back to Journal Notebook"
+                class="hidden sm:inline-flex w-10 h-10 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 items-center justify-center shrink-0 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
@@ -918,19 +913,23 @@
         <div id="history-detail-panel" class="sanctuary-card rounded-3xl p-5 sm:p-8"></div>
       </div>
 
-      <!-- ===============================================================
-           TAB C: SETTINGS
-      ================================================================ -->
+      <!-- TAB C: SETTINGS (WITH X BACK TO NOTEBOOK) -->
       <div id="view-settings" class="hidden space-y-6 screen-fade">
         <div class="sanctuary-card rounded-3xl p-5 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
             <div>
               <h2 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900">Profile &amp; Account Settings</h2>
               <p class="text-xs sm:text-sm text-slate-600">Updates saved here will immediately reflect in the <span class="font-semibold">“About Me”</span> card of your Journal Notebook.</p>
             </div>
-            <span id="settings-username-badge" class="px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-900 text-xs font-bold">
-              @username
-            </span>
+            <div class="flex items-center gap-2">
+              <span id="settings-username-badge" class="px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-900 text-xs font-bold">
+                @username
+              </span>
+              <button type="button" onclick="returnToJournalNotebookView()" title="Back to Journal Notebook" aria-label="Back to Journal Notebook"
+                class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center shrink-0 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
 
           <form onsubmit="handleUpdateProfile(event)" class="space-y-4">
@@ -1036,7 +1035,7 @@
                 <h3 class="font-serif text-2xl font-bold">Step Out Gently</h3>
               </div>
               <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                Your entries auto-save as you write. You can switch apps (like checking the weather) or return to Serein whenever you need a quiet moment.
+                Your entries auto-save as you write and sync to your Serein account across your phone and PC.
               </p>
             </div>
             <button type="button" onclick="handleLogout()" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-twilight-950 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
@@ -1047,11 +1046,13 @@
         </div>
       </div>
 
-      <!-- ===============================================================
-           TAB D: ABOUT US
-      ================================================================ -->
+      <!-- TAB D: ABOUT US (WITH X BACK TO NOTEBOOK) -->
       <div id="view-about" class="hidden space-y-6 screen-fade">
-        <div class="sanctuary-card rounded-3xl p-5 sm:p-9">
+        <div class="sanctuary-card rounded-3xl p-5 sm:p-9 relative">
+          <button type="button" onclick="returnToJournalNotebookView()" title="Back to Journal Notebook" aria-label="Back to Journal Notebook"
+            class="absolute top-5 right-5 sm:top-7 sm:right-7 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center z-10 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
           <div id="about-tab-content"></div>
         </div>
       </div>
@@ -1060,7 +1061,7 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION LOGIC
+       APPLICATION LOGIC (WITH D1 CLOUD SYNC + ALL 8 REVISIONS)
   ====================================================================== -->
   <script>
     const SEREIN_API_BASE = "https://serein-api.eddiejosevertudazo4.workers.dev";
@@ -1073,12 +1074,15 @@
           ...(options.headers || {}),
         },
       });
-      return response.json();
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const err = new Error(data.error || `Request failed (${response.status})`);
+        err.status = response.status;
+        throw err;
+      }
+      return data;
     }
 
-    // -----------------------------------------------------------------------
-    // 1. CONSTANTS & CONFIGURATION
-    // -----------------------------------------------------------------------
     const STORAGE_USERS_KEY = 'serein_users_v1';
     const STORAGE_SESSION_KEY = 'serein_active_user_v1';
     const STORAGE_DRAFT_STATE_KEY = 'serein_live_session_state_v1';
@@ -1124,23 +1128,33 @@
       { colorName: 'Red', mood: 'Angry', hex: '#ef4444', bgClass: 'bg-rose-500', activeCard: 'bg-rose-600 border-rose-800 text-white ring-4 ring-rose-300 shadow-lg font-bold' },
     ];
 
-    const BINGO_TILES = [
-      'Drank 8 glasses of water',
-      'Stepped outside for fresh air',
-      'No screens 30m before sleep',
-      'Spoke kindly to myself',
-      'Listened to a comfort song',
-      'Took 5 slow deep breaths',
-      'Ate a nourishing meal',
-      'Stretched my body gently',
-      'Said "no" without guilt',
-      'Tidied one small corner',
-      'Reached out to someone safe',
-      'Rested without apologizing',
-      'Watched the sunset or sky',
-      'Wrote down 3 gratitudes',
-      'Unclenched my jaw & shoulders',
-      'Celebrated a tiny win'
+    // 24 self-care boxes + 1 star at the center (index 12 in a 5x5 grid)
+    const BINGO_CELLS = [
+      { type: 'box', label: 'Drank 8 glasses of water' },
+      { type: 'box', label: 'Stepped outside for fresh air' },
+      { type: 'box', label: 'No screens 30m before sleep' },
+      { type: 'box', label: 'Spoke kindly to myself' },
+      { type: 'box', label: 'Listened to a comfort song' },
+      { type: 'box', label: 'Took 5 slow deep breaths' },
+      { type: 'box', label: 'Ate a nourishing meal' },
+      { type: 'box', label: 'Stretched my body gently' },
+      { type: 'box', label: 'Said "no" without guilt' },
+      { type: 'box', label: 'Tidied one small corner' },
+      { type: 'box', label: 'Reached out to someone safe' },
+      { type: 'box', label: 'Rested without apologizing' },
+      { type: 'star', label: '★' },
+      { type: 'box', label: 'Watched the sunset or sky' },
+      { type: 'box', label: 'Wrote down 3 gratitudes' },
+      { type: 'box', label: 'Unclenched jaw & shoulders' },
+      { type: 'box', label: 'Celebrated a tiny win' },
+      { type: 'box', label: 'Drank warm tea or water' },
+      { type: 'box', label: 'Paused & checked my posture' },
+      { type: 'box', label: 'Let go of one worry' },
+      { type: 'box', label: 'Enjoyed a quiet moment' },
+      { type: 'box', label: 'Noticed something pretty' },
+      { type: 'box', label: 'Forgave a small mistake' },
+      { type: 'box', label: 'Gave myself permission to rest' },
+      { type: 'box', label: 'Ended the day gently' }
     ];
 
     const RATE_CAPTIONS = {
@@ -1151,7 +1165,6 @@
       5: '5 / 5 — A wonderful, peaceful day worth remembering.'
     };
 
-    // Global App State
     let currentUser = null;
     let currentTab = 'notebook';
     let activeDate = getTodayISO();
@@ -1162,6 +1175,7 @@
     let pageCalendarOpen = false;
     let pageMiniCalMonth = new Date();
     let lastAnimatedKey = '';
+    let welcomeEnterTimer = null;
 
     const NOTEBOOK_PAGES = [
       { id: 'about', num: '01', title: 'About Me', subtitle: 'Your personal sanctuary anchor (read-only profile card)', icon: 'user-check', accent: 'indigo', hasCalendar: false },
@@ -1182,7 +1196,7 @@
       { id: 'questions', num: '16', title: '5 Questions of the Day', subtitle: 'Five gentle prompts to untangle heavy thoughts', icon: 'help-circle', accent: 'indigo', hasCalendar: true },
       { id: 'note', num: '17', title: 'Note', subtitle: 'A free-form space for whatever else is on your mind', icon: 'feather', accent: 'slate', hasCalendar: true },
       { id: 'yearColor', num: '18', title: 'A Year in Color', subtitle: 'Paint today’s emotional sky & view your color mosaic', icon: 'palette', accent: 'rose', hasCalendar: true },
-      { id: 'bingo', num: '19', title: 'Monthly Self-Care Bingo', subtitle: 'Stamp gentle acts of self-kindness this month', icon: 'grid', accent: 'amber', hasCalendar: true },
+      { id: 'bingo', num: '19', title: 'Monthly Self-Care Bingo', subtitle: '24 gentle self-care squares around a center star', icon: 'grid', accent: 'amber', hasCalendar: true },
       { id: 'movies', num: '20', title: 'Movies Ratings', subtitle: 'Log films you watched & rate them from 1 to 5 stars', icon: 'film', accent: 'purple', hasCalendar: true },
       { id: 'screenTime', num: '21', title: 'Screen Time Titans', subtitle: 'Your Top 3 most-used apps today', icon: 'smartphone', accent: 'cyan', hasCalendar: true },
       { id: 'futureLetter', num: '22', title: 'Letter for My Future Self', subtitle: 'Write a keepsake letter to open on a future day', icon: 'mail-heart', accent: 'rose', hasCalendar: true },
@@ -1190,20 +1204,41 @@
       { id: 'lock', num: '24', title: 'Lock & Seal Journal', subtitle: 'Close and protect today’s journal entry when you’re done', icon: 'lock', accent: 'amber', hasCalendar: false }
     ];
 
-    // -----------------------------------------------------------------------
-    // 2. INITIALIZATION, AUTO-SAVE & MOBILE APP-SWITCH RESUME (Revision #7)
-    // -----------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       createAmbientRain();
       lucide.createIcons();
+      startWelcome10SecSequence();
       restoreSessionOnLoad();
     });
 
-    // Save whenever user switches apps (e.g., to check Weather), backgrounds tab, or leaves page
+    function startWelcome10SecSequence() {
+      const btn = document.getElementById('welcome-enter-btn');
+      const skipBtn = document.getElementById('welcome-skip-btn');
+      if (!btn) return;
+      btn.classList.remove('is-ready');
+      if (skipBtn) skipBtn.classList.remove('hidden');
+      if (welcomeEnterTimer) clearTimeout(welcomeEnterTimer);
+
+      welcomeEnterTimer = setTimeout(() => {
+        revealEnterButtonNow();
+      }, 10000);
+    }
+
+    function revealEnterButtonNow() {
+      if (welcomeEnterTimer) clearTimeout(welcomeEnterTimer);
+      const btn = document.getElementById('welcome-enter-btn');
+      const skipBtn = document.getElementById('welcome-skip-btn');
+      if (btn) btn.classList.add('is-ready');
+      if (skipBtn) skipBtn.classList.add('hidden');
+    }
+
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
         persistLiveSessionState();
         saveUsers(getUsers());
+        if (currentUser) {
+          syncEntryToCloud(activeDate).catch(() => {});
+        }
       } else if (document.visibilityState === 'visible' && currentUser) {
         restoreLiveSessionStateIfNeeded();
       }
@@ -1219,7 +1254,6 @@
       saveUsers(getUsers());
     });
 
-    // Close mobile menu when tapping outside
     document.addEventListener('click', (e) => {
       const popup = document.getElementById('mobile-menu-popup');
       const btn = document.getElementById('mobile-menu-btn');
@@ -1310,6 +1344,7 @@
     }
 
     function returnToWelcomeScreen() {
+      startWelcome10SecSequence();
       showScreen('screen-welcome');
     }
 
@@ -1339,7 +1374,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 3. STORAGE HELPERS
+    // LOCAL CACHE + CLOUD D1 SYNC HELPERS
     // -----------------------------------------------------------------------
     function getUsers() {
       try {
@@ -1371,6 +1406,35 @@
       flashAutoSaveBadge();
     }
 
+    async function syncMetaToCloud() {
+      if (!currentUser) return;
+      const user = getUserRecord();
+      if (!user) return;
+      await apiRequest('/api/user/meta', {
+        method: 'POST',
+        body: JSON.stringify({
+          username: currentUser,
+          profile: user.profile || null,
+          bingo: user.bingo || []
+        })
+      });
+    }
+
+    async function syncEntryToCloud(dateStr) {
+      if (!currentUser) return;
+      const user = getUserRecord();
+      const entry = user?.entries?.[dateStr];
+      if (!entry) return;
+      await apiRequest('/api/entry', {
+        method: 'POST',
+        body: JSON.stringify({
+          username: currentUser,
+          date: dateStr,
+          entry
+        })
+      });
+    }
+
     function flashAutoSaveBadge() {
       const badge = document.getElementById('autosave-indicator');
       if (!badge) return;
@@ -1384,6 +1448,7 @@
         if (user.entries[activeDate].locked && fieldKey !== 'locked') return;
         user.entries[activeDate][fieldKey] = value;
       });
+      syncEntryToCloud(activeDate).catch(() => {});
     }
 
     function getTodayISO() {
@@ -1431,8 +1496,16 @@
     }
 
     // -----------------------------------------------------------------------
-    // 4. AUTHENTICATION & ONBOARDING FLOWS
+    // AUTHENTICATION & ONBOARDING (MULTI-DEVICE D1 + SHAKE ON WRONG LOGIN)
     // -----------------------------------------------------------------------
+    function triggerLoginShakeAnimation() {
+      const card = document.getElementById('auth-card');
+      if (!card) return;
+      card.classList.remove('login-shake-anim');
+      void card.offsetWidth;
+      card.classList.add('login-shake-anim');
+    }
+
     function switchAuthTab(mode) {
       const loginForm = document.getElementById('form-login');
       const signupForm = document.getElementById('form-signup');
@@ -1476,7 +1549,7 @@
       lucide.createIcons();
     }
 
-    function handleSignup(e) {
+    async function handleSignup(e) {
       e.preventDefault();
       const username = document.getElementById('signup-username').value.trim().toLowerCase();
       const password = document.getElementById('signup-password').value;
@@ -1487,46 +1560,63 @@
         return;
       }
 
-      const users = getUsers();
-      if (users[username]) {
-        showAuthMessage('That username is already taken. Try another gentle name.');
-        return;
+      try {
+        await apiRequest('/api/signup', {
+          method: 'POST',
+          body: JSON.stringify({ username, password })
+        });
+
+        const users = getUsers();
+        users[username] = {
+          profile: null,
+          bingo: [],
+          entries: {}
+        };
+        saveUsers(users);
+        currentUser = username;
+        localStorage.setItem(STORAGE_SESSION_KEY, username);
+        persistLiveSessionState();
+
+        showToast('Account created in your cloud sanctuary! Let’s personalize your notebook.');
+        showScreen('screen-onboarding');
+      } catch (err) {
+        showAuthMessage(err.message || 'Could not create account. Please try again.');
       }
-
-      users[username] = {
-        password,
-        profile: null,
-        bingo: [],
-        entries: {}
-      };
-      saveUsers(users);
-      currentUser = username;
-      localStorage.setItem(STORAGE_SESSION_KEY, username);
-      persistLiveSessionState();
-
-      showToast('Account created! Let’s personalize your notebook.');
-      showScreen('screen-onboarding');
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const username = document.getElementById('login-username').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
 
-      const users = getUsers();
-      if (!users[username] || users[username].password !== password) {
-        showAuthMessage('Invalid username or password. Please try again.');
-        return;
-      }
+      try {
+        const res = await apiRequest('/api/login', {
+          method: 'POST',
+          body: JSON.stringify({ username, password })
+        });
 
-      currentUser = username;
-      localStorage.setItem(STORAGE_SESSION_KEY, username);
-      persistLiveSessionState();
+        const cloudUser = res.user || {};
+        const users = getUsers();
+        users[username] = {
+          profile: cloudUser.profile || null,
+          bingo: Array.isArray(cloudUser.bingo) ? cloudUser.bingo : [],
+          entries: cloudUser.entries || {}
+        };
+        saveUsers(users);
 
-      if (!users[username].profile) {
-        showScreen('screen-onboarding');
-      } else {
-        enterDashboard();
+        currentUser = username;
+        localStorage.setItem(STORAGE_SESSION_KEY, username);
+        persistLiveSessionState();
+
+        if (!users[username].profile) {
+          showScreen('screen-onboarding');
+        } else {
+          enterDashboard();
+          showToast(`Welcome back, ${username} ✨`);
+        }
+      } catch (err) {
+        triggerLoginShakeAnimation();
+        showAuthMessage(err.message || 'Invalid username or password. Please try again.');
       }
     }
 
@@ -1542,23 +1632,12 @@
     function handleForgotPassword(e) {
       e.preventDefault();
       const username = document.getElementById('forgot-username').value.trim().toLowerCase();
-      const newPass = document.getElementById('forgot-newpass').value;
-      const msg = document.getElementById('forgot-msg');
-      const users = getUsers();
-
-      if (!users[username]) {
-        msg.textContent = 'Username not found in your local Serein accounts.';
-        msg.className = 'mb-3 p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200';
-        msg.classList.remove('hidden');
-        return;
-      }
-
-      users[username].password = newPass;
-      saveUsers(users);
       closeForgotModal();
       switchAuthTab('login');
       document.getElementById('login-username').value = username;
-      showAuthMessage('Password updated! You can now log in with your new password.', false);
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-password').focus();
+      showAuthMessage('Enter your password for ' + username + ' to sign in on this device.', false);
     }
 
     function autoSelectZodiac(dateStr, selectId) {
@@ -1595,7 +1674,7 @@
       }
     }
 
-    function handleSaveOnboarding(e) {
+    async function handleSaveOnboarding(e) {
       e.preventDefault();
       const level = document.getElementById('ob-level').value;
       const profile = {
@@ -1611,13 +1690,14 @@
       updateUserRecord(user => {
         user.profile = profile;
       });
+      await syncMetaToCloud().catch(() => {});
 
       enterDashboard();
       showToast(`Welcome home, ${profile.fullName.split(' ')[0]} 🌧️`);
     }
 
     // -----------------------------------------------------------------------
-    // 5. DASHBOARD NAVIGATION, MOBILE MENU & NOTEBOOK RENDERING
+    // DASHBOARD NAVIGATION, MOBILE MENU & NOTEBOOK RENDERING
     // -----------------------------------------------------------------------
     function toggleMobileMenu() {
       const popup = document.getElementById('mobile-menu-popup');
@@ -1642,6 +1722,13 @@
     function selectMobileTab(tabName) {
       closeMobileMenu();
       switchMainTab(tabName);
+    }
+
+    function returnToJournalNotebookView() {
+      closeMobileMenu();
+      isNotebookOpen = true;
+      switchMainTab('notebook', { skipResetNotebook: true });
+      openJournalNotebook(currentNotebookPage);
     }
 
     function enterDashboard() {
@@ -1750,7 +1837,7 @@
         }
         const mbtn = document.getElementById(`mnav-${t}`);
         if (mbtn) {
-          mbtn.className = 'w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-indigo-100 hover:bg-white/10 mb-1';
+          mbtn.className = 'w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-white hover:bg-white/15 mb-1';
         }
       });
 
@@ -1784,9 +1871,6 @@
       lucide.createIcons();
     }
 
-    // -----------------------------------------------------------------------
-    // ABOUT SEREIN MODAL & TAB RENDERER
-    // -----------------------------------------------------------------------
     function buildAboutSereinHTML() {
       return `
         <div class="space-y-6">
@@ -2106,7 +2190,6 @@
           `;
         }
 
-        // PAGE 02: RATE MY DAY (1-5)
         case 'rateDay': {
           const starsVisual = entry.rateDay ? '★'.repeat(entry.rateDay) + '☆'.repeat(5 - entry.rateDay) : '☆☆☆☆☆';
           return `
@@ -2136,7 +2219,6 @@
           `;
         }
 
-        // PAGE 03: MOOD TRACKER
         case 'mood': {
           return `
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -2162,7 +2244,6 @@
           `;
         }
 
-        // PAGE 04: ANXIETY TRACKER
         case 'anxiety': {
           const descriptions = {
             Low: 'Steady breathing, grounded & calm',
@@ -2202,7 +2283,6 @@
           `;
         }
 
-        // PAGE 05: STRESS TRACKER
         case 'stress': {
           const stressDesc = {
             Low: 'Light shoulders, peaceful pace',
@@ -2242,7 +2322,6 @@
           `;
         }
 
-        // PAGE 06: ENERGY TRACKER
         case 'energy': {
           const batteryMeta = {
             Low: { bars: 1, sub: 'Running on reserve — slow down & recharge', color: 'from-rose-600 to-orange-600 ring-rose-200' },
@@ -2275,7 +2354,6 @@
           `;
         }
 
-        // PAGE 07: A YEAR OF HEALTH
         case 'health': {
           return `
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -2298,7 +2376,6 @@
           `;
         }
 
-        // PAGE 08: SLEEP TRACKER
         case 'sleep': {
           const sleepIcons = ['🌑', '🌒', '🌓', '🌔', '🌕'];
           return `
@@ -2328,7 +2405,6 @@
           `;
         }
 
-        // PAGE 09: STEPS TRACKER
         case 'steps': {
           return `
             <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 sm:gap-3">
@@ -2355,7 +2431,6 @@
           `;
         }
 
-        // PAGE 10: WEATHER TRACKER
         case 'weather': {
           const skyThemes = {
             Sunny: 'from-amber-400 to-orange-500 text-twilight-950 ring-amber-200',
@@ -2384,7 +2459,6 @@
           `;
         }
 
-        // PAGE 11: TEMPERATURE TRACKER
         case 'temperature': {
           return `
             <div class="p-5 sm:p-8 rounded-3xl bg-gradient-to-br from-amber-50 via-white to-sky-50 border-2 border-amber-200 max-w-md mx-auto text-center">
@@ -2406,7 +2480,6 @@
           `;
         }
 
-        // PAGE 12: FOOD OF THE DAY
         case 'food': {
           return `
             <div class="p-4 sm:p-6 rounded-3xl bg-lime-50/70 border-2 border-lime-200">
@@ -2420,7 +2493,6 @@
           `;
         }
 
-        // PAGE 13: MONEY SPENT
         case 'money': {
           return `
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -2434,7 +2506,7 @@
                         ? 'bg-emerald-700 border-emerald-950 text-white shadow-lg ring-4 ring-emerald-200 font-bold'
                         : 'bg-white hover:bg-emerald-50/60 border-slate-300 text-twilight-950 shadow-sm'
                     }">
-                    <span class="text-xl">${isSelected ? '✓' : '🪙'}</span>
+                    <span class="text-xl">${isSelected ? '✓' : '💸'}</span>
                     <span class="font-serif text-xl sm:text-2xl font-bold">${bracket}</span>
                   </button>
                 `;
@@ -2443,7 +2515,6 @@
           `;
         }
 
-        // PAGE 14: MUSIC OF THE DAY
         case 'music': {
           const music = entry.music || [{ title: '', singer: '' }, { title: '', singer: '' }, { title: '', singer: '' }];
           return `
@@ -2473,7 +2544,6 @@
           `;
         }
 
-        // PAGE 15: HIGHLIGHT OF THE DAY
         case 'highlight': {
           return `
             <div class="p-4 sm:p-6 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-rose-50/50 border-2 border-amber-200">
@@ -2487,7 +2557,6 @@
           `;
         }
 
-        // PAGE 16: 5 QUESTIONS OF THE DAY
         case 'questions': {
           const qs = entry.questions || ['', '', '', '', ''];
           const prompts = [
@@ -2511,7 +2580,6 @@
           `;
         }
 
-        // PAGE 17: NOTE
         case 'note': {
           return `
             <div class="rounded-3xl border-2 border-amber-200 overflow-hidden shadow-inner">
@@ -2526,7 +2594,6 @@
           `;
         }
 
-        // PAGE 18: A YEAR IN COLOR (Revision #5: Interactive & Functional)
         case 'yearColor': {
           const entries = user.entries || {};
           const coloredDates = Object.keys(entries).filter(d => entries[d] && entries[d].yearColor).sort();
@@ -2588,29 +2655,38 @@
           `;
         }
 
-        // PAGE 19: MONTHLY BINGO
+        // PAGE 19: 5x5 BINGO (24 BOXES + 1 CENTER STAR ON ALL SCREENS INCLUDING PHONES)
         case 'bingo': {
           const completed = user.bingo || [];
           return `
             <div class="flex items-center justify-between mb-3 px-1">
-              <span class="text-xs font-semibold text-slate-600">Tap any square to stamp your self-care win</span>
-              <span class="px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-950 text-xs font-bold">${completed.length} / 16 Stamped</span>
+              <span class="text-xs font-semibold text-slate-600">24 self-care boxes + center ★ free space</span>
+              <span class="px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-950 text-xs font-bold">${completed.length} / 24 Stamped</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              ${BINGO_TILES.map((text, idx) => {
+            <div class="grid grid-cols-5 gap-1.5 sm:gap-2.5">
+              ${BINGO_CELLS.map((cell, idx) => {
+                if (cell.type === 'star') {
+                  return `
+                    <div aria-label="Center Free Star"
+                      class="aspect-square min-w-0 p-1.5 sm:p-2.5 rounded-xl sm:rounded-2xl border-2 border-amber-500 bg-gradient-to-br from-amber-300 via-yellow-200 to-amber-400 text-twilight-950 shadow-md flex flex-col items-center justify-center text-center select-none">
+                      <span class="text-xl sm:text-3xl leading-none drop-shadow-sm">★</span>
+                      <span class="text-[8px] sm:text-[10px] font-extrabold uppercase tracking-wider mt-0.5">Star</span>
+                    </div>
+                  `;
+                }
                 const isDone = completed.includes(idx);
                 const pop = animClassFor(`bingo-${idx}`);
                 return `
                   <button type="button" onclick="toggleBingoTile(${idx})"
-                    class="choice-btn ${pop} p-3.5 rounded-2xl border-2 text-left min-h-[86px] flex flex-col justify-between ${
+                    class="choice-btn ${pop} aspect-square min-w-0 p-1.5 sm:p-2.5 rounded-xl sm:rounded-2xl border-2 text-center flex flex-col items-center justify-center ${
                       isDone
                         ? 'bg-gradient-to-br from-indigo-700 to-twilight-950 border-twilight-950 text-white shadow-lg ring-2 ring-amber-300'
                         : 'bg-white hover:bg-indigo-50/70 border-slate-300 text-slate-800 shadow-sm'
                     }">
-                    <span class="text-[10px] font-bold uppercase tracking-wider ${isDone ? 'text-amber-300' : 'text-slate-500'}">
-                      ${isDone ? '✓ Stamped ★' : `Tile #${idx + 1}`}
+                    <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-tight ${isDone ? 'text-amber-300' : 'text-slate-400'}">
+                      ${isDone ? '✓' : `#${idx + 1}`}
                     </span>
-                    <span class="text-xs font-semibold leading-snug mt-1">${text}</span>
+                    <span class="text-[9px] sm:text-xs font-semibold leading-tight mt-0.5 line-clamp-3">${cell.label}</span>
                   </button>
                 `;
               }).join('')}
@@ -2618,7 +2694,6 @@
           `;
         }
 
-        // PAGE 20: MOVIES RATINGS
         case 'movies': {
           const movies = entry.movies || [];
           return `
@@ -2659,7 +2734,6 @@
           `;
         }
 
-        // PAGE 21: SCREEN TIME TITANS
         case 'screenTime': {
           const st = entry.screenTime || [{ name: '', time: '' }, { name: '', time: '' }, { name: '', time: '' }];
           const medals = ['🥇 #1 Titan', '🥈 #2 Titan', '🥉 #3 Titan'];
@@ -2680,7 +2754,6 @@
           `;
         }
 
-        // PAGE 22: LETTER FOR MY FUTURE SELF
         case 'futureLetter': {
           return `
             <div class="p-4 sm:p-6 rounded-3xl bg-rose-50/70 border-2 border-rose-200 space-y-4">
@@ -2702,7 +2775,6 @@
           `;
         }
 
-        // PAGE 23: PIECES OF TODAY
         case 'pieces': {
           const entries = user.entries || {};
           const photoDates = Object.keys(entries).filter(d => entries[d] && entries[d].photoData).sort().reverse();
@@ -2752,7 +2824,6 @@
           `;
         }
 
-        // PAGE 24: LOCK (Permanent Once Locked)
         case 'lock': {
           return `
             <div class="py-6 px-4 rounded-3xl bg-gradient-to-br from-twilight-950 via-twilight-900 to-indigo-950 text-white text-center shadow-xl">
@@ -2789,6 +2860,7 @@
         if (!user.entries[activeDate]) user.entries[activeDate] = createEmptyEntry();
         user.entries[activeDate].locked = true;
       });
+      syncEntryToCloud(activeDate).catch(() => {});
       lastAnimatedKey = 'lock-done';
       renderCurrentNotebookPage();
       showToast('🔒 Today’s journal has been permanently sealed. You can view it in History.');
@@ -2802,6 +2874,7 @@
         entry.music[index][key] = value;
         user.entries[activeDate] = entry;
       });
+      syncEntryToCloud(activeDate).catch(() => {});
     }
 
     function saveQuestion(index, value) {
@@ -2812,6 +2885,7 @@
         entry.questions[index] = value;
         user.entries[activeDate] = entry;
       });
+      syncEntryToCloud(activeDate).catch(() => {});
     }
 
     function saveScreenTime(index, key, value) {
@@ -2822,6 +2896,7 @@
         entry.screenTime[index][key] = value;
         user.entries[activeDate] = entry;
       });
+      syncEntryToCloud(activeDate).catch(() => {});
     }
 
     function saveFutureLetter(key, value) {
@@ -2832,6 +2907,7 @@
         entry.futureLetter[key] = value;
         user.entries[activeDate] = entry;
       });
+      syncEntryToCloud(activeDate).catch(() => {});
     }
 
     function selectRateDay(num) {
@@ -2861,6 +2937,7 @@
     }
 
     function toggleBingoTile(idx) {
+      if (BINGO_CELLS[idx]?.type === 'star') return;
       updateUserRecord(user => {
         if (!user.bingo) user.bingo = [];
         const pos = user.bingo.indexOf(idx);
@@ -2868,11 +2945,12 @@
           user.bingo.splice(pos, 1);
         } else {
           user.bingo.push(idx);
-          if (user.bingo.length === 4 || user.bingo.length === 8 || user.bingo.length === 16) {
+          if (user.bingo.length === 6 || user.bingo.length === 12 || user.bingo.length === 24) {
             showToast('✨ Gentle Bingo Milestone! Proud of you for caring for yourself.');
           }
         }
       });
+      syncMetaToCloud().catch(() => {});
       lastAnimatedKey = `bingo-${idx}`;
       renderCurrentNotebookPage();
     }
@@ -2896,7 +2974,7 @@
         e.movies.push({ title, rating });
         u.entries[activeDate] = e;
       });
-
+      syncEntryToCloud(activeDate).catch(() => {});
       renderCurrentNotebookPage();
     }
 
@@ -2909,6 +2987,7 @@
           e.movies.splice(index, 1);
         }
       });
+      syncEntryToCloud(activeDate).catch(() => {});
       renderCurrentNotebookPage();
     }
 
@@ -2928,7 +3007,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 6. HISTORY & INSIGHTS
+    // HISTORY & INSIGHTS
     // -----------------------------------------------------------------------
     function changeCalendarMonth(delta) {
       calendarViewDate.setMonth(calendarViewDate.getMonth() + delta);
@@ -3149,7 +3228,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 7. SETTINGS
+    // SETTINGS
     // -----------------------------------------------------------------------
     function renderSettingsForm() {
       const user = getUserRecord();
@@ -3167,7 +3246,7 @@
       toggleCollegeProgram('set-level', 'set-program-wrap', 'set-program');
     }
 
-    function handleUpdateProfile(e) {
+    async function handleUpdateProfile(e) {
       e.preventDefault();
       const level = document.getElementById('set-level').value;
       const updatedProfile = {
@@ -3183,35 +3262,40 @@
       updateUserRecord(user => {
         user.profile = updatedProfile;
       });
+      await syncMetaToCloud().catch(() => {});
 
       updateClosedCoverDetails();
       if (isNotebookOpen && currentNotebookPage === 0) {
         renderCurrentNotebookPage();
       }
-      showToast('Profile saved & "About Me" updated in your notebook ✨');
+      showToast('Profile saved & synced to your account ✨');
     }
 
-    function handleResetData(e) {
+    async function handleResetData(e) {
       e.preventDefault();
       const passInput = document.getElementById('reset-confirm-password');
-      const user = getUserRecord();
+      const password = passInput.value;
 
-      if (passInput.value !== user.password) {
-        showToast('Incorrect password. Data was not erased.');
-        return;
+      try {
+        await apiRequest('/api/reset', {
+          method: 'POST',
+          body: JSON.stringify({ username: currentUser, password })
+        });
+
+        updateUserRecord(u => {
+          u.entries = {};
+          u.bingo = [];
+        });
+
+        passInput.value = '';
+        activeDate = getTodayISO();
+        if (isNotebookOpen) {
+          renderCurrentNotebookPage();
+        }
+        showToast('All journal entries have been cleared in your cloud account.');
+      } catch (err) {
+        showToast(err.message || 'Incorrect password. Data was not erased.');
       }
-
-      updateUserRecord(u => {
-        u.entries = {};
-        u.bingo = [];
-      });
-
-      passInput.value = '';
-      activeDate = getTodayISO();
-      if (isNotebookOpen) {
-        renderCurrentNotebookPage();
-      }
-      showToast('All journal entries have been safely cleared.');
     }
 
     function handleLogout() {
@@ -3226,7 +3310,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 8. UTILITY HELPERS
+    // UTILITY HELPERS
     // -----------------------------------------------------------------------
     function showToast(message) {
       const container = document.getElementById('toast-container');
