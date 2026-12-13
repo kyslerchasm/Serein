@@ -48,9 +48,6 @@ function json(data, status = 200) {
   });
 }
 
-if (request.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: CORS_HEADERS });
-}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
