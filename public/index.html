@@ -142,6 +142,18 @@
       transform: translateY(0) scale(1);
     }
 
+    /* Welcome Back animation on login */
+    @keyframes welcomeBackPulse {
+      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+      25% { opacity: 1; transform: scale(1.02) translateY(0); }
+      85% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.98) translateY(-10px); }
+    }
+
+    .welcome-back-anim {
+      animation: welcomeBackPulse 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     /* Wrong login shake animation */
     @keyframes loginShake {
       0%, 100% { transform: translateX(0); }
@@ -245,6 +257,7 @@
       .welcome-step-1,
       .welcome-step-2,
       .welcome-step-3,
+      .welcome-back-anim,
       .login-shake-anim {
         animation: none !important;
         opacity: 1 !important;
@@ -296,11 +309,52 @@
   <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 flex flex-col gap-2 max-w-sm sm:w-full pointer-events-none"></div>
 
   <!-- =====================================================================
+       WELCOME BACK OVERLAY ON LOGIN (Revision #8)
+  ====================================================================== -->
+  <div id="overlay-welcome-back" onclick="finishWelcomeBackNow()"
+    class="hidden fixed inset-0 z-50 bg-twilight-950/90 backdrop-blur-lg flex items-center justify-center px-5 text-center text-white cursor-pointer">
+    <div id="welcome-back-card" class="welcome-back-anim max-w-md w-full rounded-3xl p-8 bg-gradient-to-br from-twilight-900 via-twilight-800 to-indigo-950 border border-amber-200/35 shadow-2xl">
+      <div class="w-16 h-16 rounded-2xl bg-amber-200/20 border border-amber-200/45 flex items-center justify-center mx-auto mb-4 font-serif text-3xl font-bold text-amber-200 shadow-lg">
+        S
+      </div>
+      <span class="block text-[11px] uppercase tracking-[0.28em] text-amber-200/85 font-semibold mb-1.5">Sanctuary Unlocked</span>
+      <h2 id="welcome-back-greeting" class="font-serif text-3xl sm:text-4xl font-bold text-white mb-2">Welcome Back</h2>
+      <p class="font-serif italic text-base text-indigo-100/90 mb-4">“a fine rain falling from a clear sky just after sunset”</p>
+      <p class="text-xs text-indigo-200/80">Opening your Serein journal notebook…</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LOG OUT CONFIRMATION MODAL (HIGH-CONTRAST & ALWAYS VISIBLE)
+  ====================================================================== -->
+  <div id="modal-logout-confirm" class="hidden fixed inset-0 z-[60] bg-twilight-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="logout-confirm-card" style="background: rgba(253, 252, 250, 0.99); opacity: 1;"
+      class="w-full max-w-sm rounded-3xl p-6 sm:p-7 text-center border border-white/80 shadow-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="log-out" class="w-6 h-6"></i>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-twilight-900 mb-1.5">Log Out of Serein?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+        Are you sure you want to log out? Your saved entries stay safely synced in your account.
+      </p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="closeLogoutConfirmModal()"
+          class="py-2.5 px-4 rounded-2xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmLogout()"
+          class="py-2.5 px-4 rounded-2xl bg-twilight-900 hover:bg-twilight-800 text-white text-xs sm:text-sm font-semibold shadow-md transition">
+          Yes, Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        1. WELCOME SCREEN (10-SECOND INTRO SEQUENCE BEFORE ENTER BUTTON)
   ====================================================================== -->
   <section id="screen-welcome" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-8 text-center text-white screen-fade">
     <div class="max-w-xl mx-auto flex flex-col items-center">
-      <!-- Stage 1: Animated Logo -->
       <div class="welcome-step-1 relative mb-6">
         <div class="animate-float">
           <div class="absolute inset-0 rounded-full bg-amber-300/20 blur-2xl animate-glow"></div>
@@ -351,7 +405,6 @@
         </div>
       </div>
 
-      <!-- Stage 2: App Name -->
       <div class="welcome-step-2">
         <span class="block uppercase tracking-[0.3em] text-[11px] sm:text-xs text-amber-200/90 font-medium mb-2">Your Gentle Digital Sanctuary</span>
         <h1 class="font-serif text-5xl sm:text-7xl font-bold tracking-[0.18em] text-white drop-shadow-md mb-4">
@@ -359,12 +412,10 @@
         </h1>
       </div>
 
-      <!-- Stage 3: Tagline -->
       <p class="welcome-step-3 font-serif italic tracking-normal [word-spacing:0.18em] text-lg sm:text-2xl text-indigo-100/90 max-w-md leading-relaxed mb-9">
         “a fine rain falling from a clear sky just after sunset”
       </p>
 
-      <!-- Appears after 10 seconds -->
       <div class="flex flex-col items-center gap-3">
         <button id="welcome-enter-btn" type="button" onclick="enterAuthFromWelcome()"
           class="welcome-enter-cta group inline-flex items-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-amber-200/25 via-white/20 to-indigo-300/25 hover:from-amber-200/35 hover:to-indigo-300/35 border border-amber-200/45 text-white font-semibold text-base tracking-widest uppercase backdrop-blur-md shadow-2xl hover:shadow-amber-200/20 hover:scale-105">
@@ -409,7 +460,6 @@
 
       <div id="auth-message" class="hidden mb-4 p-3.5 rounded-2xl text-xs font-medium flex items-start gap-2.5"></div>
 
-      <!-- LOG IN FORM -->
       <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
@@ -443,7 +493,6 @@
         </button>
       </form>
 
-      <!-- SIGN UP FORM -->
       <form id="form-signup" onsubmit="handleSignup(event)" class="hidden space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Choose a Username</label>
@@ -521,7 +570,7 @@
         </button>
       </div>
       <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-        Your Serein account is stored securely in your cloud sanctuary so you can sign in across devices. Double-check your username and password, or create a new account if needed.
+        Your Serein account is stored in your cloud database so you can sign in across devices. Enter your username to fill the login form.
       </p>
       <div id="forgot-msg" class="hidden mb-3 p-3 rounded-xl text-xs font-medium"></div>
       <form onsubmit="handleForgotPassword(event)" class="space-y-4">
@@ -689,7 +738,7 @@
           </button>
         </nav>
 
-        <!-- Cellphone Sanctuary Menu (High-Contrast Glass Surface) -->
+        <!-- Cellphone Sanctuary Menu (Includes Log Out Button - Revision #6) -->
         <div class="md:hidden relative">
           <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="Open Dashboard Menu"
             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-amber-300 text-twilight-950 font-bold text-xs shadow-md active:scale-95 transition">
@@ -718,10 +767,17 @@
               <span>Settings</span>
             </button>
             <button type="button" onclick="selectMobileTab('about')" id="mnav-about"
-              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-white hover:bg-white/15">
+              class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-semibold flex items-center gap-2.5 transition text-white hover:bg-white/15 mb-1.5">
               <i data-lucide="heart-handshake" class="w-4 h-4 shrink-0 text-amber-200"></i>
               <span>About Us</span>
             </button>
+            <div class="pt-1.5 border-t border-white/10">
+              <button type="button" onclick="openLogoutConfirmFromMenu()"
+                class="w-full px-3.5 py-3 rounded-2xl text-left text-xs font-bold flex items-center gap-2.5 transition text-rose-200 hover:bg-rose-500/20">
+                <i data-lucide="log-out" class="w-4 h-4 shrink-0 text-rose-300"></i>
+                <span>Log Out</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -738,7 +794,7 @@
               <span id="dashboard-greeting-pill">Your Personal Sanctuary</span>
             </span>
             <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white">Your Serein Journal</h1>
-            <p class="text-xs sm:text-sm text-indigo-200/85 mt-1">Tap your notebook below to open its pages. Everything auto-saves as you go.</p>
+            <p class="text-xs sm:text-sm text-indigo-200/85 mt-1">A day-by-day sanctuary. Tap your notebook below to open its pages.</p>
           </div>
 
           <div onclick="openJournalNotebook()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') openJournalNotebook()"
@@ -763,7 +819,7 @@
               <div class="w-16 h-px bg-amber-200/35 my-2"></div>
 
               <p class="text-xs text-indigo-200/85 leading-relaxed mb-5">
-                24 quiet, guided pages to hold your feelings, track your days, and breathe a little lighter.
+                24 quiet, guided pages for every day—hold your feelings, track your days, and breathe a little lighter.
               </p>
 
               <div class="w-full py-2 px-3 rounded-xl bg-black/25 border border-amber-200/25 mb-5">
@@ -858,37 +914,34 @@
         </div>
       </div>
 
-      <!-- TAB B: HISTORY & INSIGHTS (WITH X BACK TO NOTEBOOK) -->
+      <!-- TAB B: HISTORY & INSIGHTS (CENTERED MONTH & YEAR - Revision #5) -->
       <div id="view-history" class="hidden space-y-6 screen-fade">
         <div class="sanctuary-card rounded-3xl p-5 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div class="flex items-start justify-between sm:justify-start gap-3">
-              <div>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900">History &amp; Emotional Insights</h2>
-                <p class="text-xs sm:text-sm text-slate-600">Tap any date on the calendar to revisit your thoughts, mood, and reflections.</p>
-              </div>
-              <button type="button" onclick="returnToJournalNotebookView()" title="Back to Journal Notebook" aria-label="Back to Journal Notebook"
-                class="sm:hidden w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center shrink-0 transition">
-                <i data-lucide="x" class="w-4 h-4"></i>
+          <div class="flex items-start justify-between gap-3 mb-5">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-twilight-900">History &amp; Emotional Insights</h2>
+              <p class="text-xs sm:text-sm text-slate-600">Tap any date on the calendar to revisit your day-by-day entries and reflections.</p>
+            </div>
+            <button type="button" onclick="returnToJournalNotebookView()" title="Back to Journal Notebook" aria-label="Back to Journal Notebook"
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center shrink-0 transition">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 items-center gap-2 bg-slate-100 p-2 rounded-2xl mb-5">
+            <div class="flex justify-start">
+              <button type="button" onclick="changeCalendarMonth(-1)" aria-label="Previous Month"
+                class="p-2 rounded-xl hover:bg-white text-slate-700 transition shadow-2xs">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
               </button>
             </div>
-
-            <div class="flex items-center justify-between sm:justify-start gap-2">
-              <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
-                <button type="button" onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl hover:bg-white text-slate-700 transition">
-                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                </button>
-                <span id="calendar-month-label" class="px-3 text-xs sm:text-sm font-bold text-twilight-900 min-w-[125px] text-center">
-                  December 2026
-                </span>
-                <button type="button" onclick="changeCalendarMonth(1)" class="p-2 rounded-xl hover:bg-white text-slate-700 transition">
-                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </button>
-              </div>
-
-              <button type="button" onclick="returnToJournalNotebookView()" title="Back to Journal Notebook" aria-label="Back to Journal Notebook"
-                class="hidden sm:inline-flex w-10 h-10 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 items-center justify-center shrink-0 transition">
-                <i data-lucide="x" class="w-4 h-4"></i>
+            <span id="calendar-month-label" class="text-center text-xs sm:text-base font-bold text-twilight-900">
+              December 2026
+            </span>
+            <div class="flex justify-end">
+              <button type="button" onclick="changeCalendarMonth(1)" aria-label="Next Month"
+                class="p-2 rounded-xl hover:bg-white text-slate-700 transition shadow-2xs">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
@@ -913,7 +966,7 @@
         <div id="history-detail-panel" class="sanctuary-card rounded-3xl p-5 sm:p-8"></div>
       </div>
 
-      <!-- TAB C: SETTINGS (WITH X BACK TO NOTEBOOK) -->
+      <!-- TAB C: SETTINGS -->
       <div id="view-settings" class="hidden space-y-6 screen-fade">
         <div class="sanctuary-card rounded-3xl p-5 sm:p-8">
           <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
@@ -1038,7 +1091,7 @@
                 Your entries auto-save as you write and sync to your Serein account across your phone and PC.
               </p>
             </div>
-            <button type="button" onclick="handleLogout()" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-twilight-950 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+            <button type="button" onclick="openLogoutConfirmModal()" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-twilight-950 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
               <i data-lucide="log-out" class="w-4 h-4"></i>
               <span>Log Out of Serein</span>
             </button>
@@ -1046,7 +1099,7 @@
         </div>
       </div>
 
-      <!-- TAB D: ABOUT US (WITH X BACK TO NOTEBOOK) -->
+      <!-- TAB D: ABOUT US -->
       <div id="view-about" class="hidden space-y-6 screen-fade">
         <div class="sanctuary-card rounded-3xl p-5 sm:p-9 relative">
           <button type="button" onclick="returnToJournalNotebookView()" title="Back to Journal Notebook" aria-label="Back to Journal Notebook"
@@ -1061,7 +1114,7 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION LOGIC (WITH D1 CLOUD SYNC + ALL 8 REVISIONS)
+       APPLICATION LOGIC
   ====================================================================== -->
   <script>
     const SEREIN_API_BASE = "https://serein-api.eddiejosevertudazo4.workers.dev";
@@ -1109,7 +1162,8 @@
       { label: 'Sick', icon: '🤒' },
       { label: 'In Pain', icon: '🩹' }
     ];
-    const SLEEP_LEVELS = ['<4 hours', '4-5 hours', '5-6 hours', '7-8 hours', '8+ hours'];
+    // Revision #2: Sleep Tracker choices
+    const SLEEP_LEVELS = ['<4 hours', '4-5 hours', '5-6 hours', '6-7 hours', '7-8 hours', '8+ hours'];
     const STEPS_LEVELS = ['<2000', '2000-4000', '4000-6000', '6000-8000', '8000+'];
     const WEATHER_LEVELS = [
       { label: 'Sunny', icon: '☀️' },
@@ -1128,7 +1182,6 @@
       { colorName: 'Red', mood: 'Angry', hex: '#ef4444', bgClass: 'bg-rose-500', activeCard: 'bg-rose-600 border-rose-800 text-white ring-4 ring-rose-300 shadow-lg font-bold' },
     ];
 
-    // 24 self-care boxes + 1 star at the center (index 12 in a 5x5 grid)
     const BINGO_CELLS = [
       { type: 'box', label: 'Drank 8 glasses of water' },
       { type: 'box', label: 'Stepped outside for fresh air' },
@@ -1176,6 +1229,8 @@
     let pageMiniCalMonth = new Date();
     let lastAnimatedKey = '';
     let welcomeEnterTimer = null;
+    let welcomeBackTimer = null;
+    let pendingAfterWelcomeBack = null;
 
     const NOTEBOOK_PAGES = [
       { id: 'about', num: '01', title: 'About Me', subtitle: 'Your personal sanctuary anchor (read-only profile card)', icon: 'user-check', accent: 'indigo', hasCalendar: false },
@@ -1191,14 +1246,14 @@
       { id: 'temperature', num: '11', title: 'Temperature Tracker', subtitle: 'Record the warmth or chill of the air today', icon: 'thermometer', accent: 'amber', hasCalendar: true },
       { id: 'food', num: '12', title: 'Food of the Day', subtitle: 'Nourishing meals, snacks & comforting drinks', icon: 'utensils', accent: 'lime', hasCalendar: true },
       { id: 'money', num: '13', title: 'Money Spent', subtitle: 'Mindful, judgment-free daily expense check-in', icon: 'wallet', accent: 'emerald', hasCalendar: true },
-      { id: 'music', num: '14', title: 'Music of the Day', subtitle: 'Your Top 3 comfort tracks & singers of the day', icon: 'disc', accent: 'violet', hasCalendar: true },
+      { id: 'music', num: '14', title: 'Music of the Day', subtitle: 'Your Top 1 comfort track & singer of the day', icon: 'disc', accent: 'violet', hasCalendar: true },
       { id: 'highlight', num: '15', title: 'Highlight of the Day', subtitle: 'Preserve your favorite moment—big or small', icon: 'sun', accent: 'amber', hasCalendar: true },
       { id: 'questions', num: '16', title: '5 Questions of the Day', subtitle: 'Five gentle prompts to untangle heavy thoughts', icon: 'help-circle', accent: 'indigo', hasCalendar: true },
       { id: 'note', num: '17', title: 'Note', subtitle: 'A free-form space for whatever else is on your mind', icon: 'feather', accent: 'slate', hasCalendar: true },
       { id: 'yearColor', num: '18', title: 'A Year in Color', subtitle: 'Paint today’s emotional sky & view your color mosaic', icon: 'palette', accent: 'rose', hasCalendar: true },
       { id: 'bingo', num: '19', title: 'Monthly Self-Care Bingo', subtitle: '24 gentle self-care squares around a center star', icon: 'grid', accent: 'amber', hasCalendar: true },
       { id: 'movies', num: '20', title: 'Movies Ratings', subtitle: 'Log films you watched & rate them from 1 to 5 stars', icon: 'film', accent: 'purple', hasCalendar: true },
-      { id: 'screenTime', num: '21', title: 'Screen Time Titans', subtitle: 'Your Top 3 most-used apps today', icon: 'smartphone', accent: 'cyan', hasCalendar: true },
+      { id: 'screenTime', num: '21', title: 'Screen Time Titans', subtitle: 'Your Top 1 most-used app today', icon: 'smartphone', accent: 'cyan', hasCalendar: true },
       { id: 'futureLetter', num: '22', title: 'Letter for My Future Self', subtitle: 'Write a keepsake letter to open on a future day', icon: 'mail-heart', accent: 'rose', hasCalendar: true },
       { id: 'pieces', num: '23', title: 'Pieces of Today', subtitle: 'Frame one photo of today & build your visual album', icon: 'camera', accent: 'indigo', hasCalendar: true },
       { id: 'lock', num: '24', title: 'Lock & Seal Journal', subtitle: 'Close and protect today’s journal entry when you’re done', icon: 'lock', accent: 'amber', hasCalendar: false }
@@ -1458,6 +1513,15 @@
       return local.toISOString().split('T')[0];
     }
 
+    function shiftISODate(isoDate, daysDelta) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, (m || 1) - 1, (d || 1) + daysDelta);
+      const outY = dt.getFullYear();
+      const outM = String(dt.getMonth() + 1).padStart(2, '0');
+      const outD = String(dt.getDate()).padStart(2, '0');
+      return `${outY}-${outM}-${outD}`;
+    }
+
     function createEmptyEntry() {
       return {
         rateDay: null,
@@ -1473,21 +1537,13 @@
         tempUnit: '°C',
         food: '',
         money: '',
-        music: [
-          { title: '', singer: '' },
-          { title: '', singer: '' },
-          { title: '', singer: '' }
-        ],
+        music: { title: '', singer: '' },
         highlight: '',
         questions: ['', '', '', '', ''],
         note: '',
         yearColor: '',
         movies: [],
-        screenTime: [
-          { name: '', time: '' },
-          { name: '', time: '' },
-          { name: '', time: '' }
-        ],
+        screenTime: { name: '', time: '' },
         futureLetter: { text: '', openDate: '' },
         photoData: '',
         photoCaption: '',
@@ -1495,8 +1551,30 @@
       };
     }
 
+    function getTop1Music(entry) {
+      if (!entry || !entry.music) return { title: '', singer: '' };
+      if (Array.isArray(entry.music)) {
+        return entry.music[0] || { title: '', singer: '' };
+      }
+      return {
+        title: entry.music.title || '',
+        singer: entry.music.singer || ''
+      };
+    }
+
+    function getTop1ScreenTime(entry) {
+      if (!entry || !entry.screenTime) return { name: '', time: '' };
+      if (Array.isArray(entry.screenTime)) {
+        return entry.screenTime[0] || { name: '', time: '' };
+      }
+      return {
+        name: entry.screenTime.name || '',
+        time: entry.screenTime.time || ''
+      };
+    }
+
     // -----------------------------------------------------------------------
-    // AUTHENTICATION & ONBOARDING (MULTI-DEVICE D1 + SHAKE ON WRONG LOGIN)
+    // AUTHENTICATION, WELCOME BACK ANIMATION & LOG OUT CONFIRMATION
     // -----------------------------------------------------------------------
     function triggerLoginShakeAnimation() {
       const card = document.getElementById('auth-card');
@@ -1504,6 +1582,41 @@
       card.classList.remove('login-shake-anim');
       void card.offsetWidth;
       card.classList.add('login-shake-anim');
+    }
+
+    function playWelcomeBackAnimation(displayName, onComplete) {
+      const overlay = document.getElementById('overlay-welcome-back');
+      const card = document.getElementById('welcome-back-card');
+      const greeting = document.getElementById('welcome-back-greeting');
+      if (!overlay || !card || !greeting) {
+        if (onComplete) onComplete();
+        return;
+      }
+
+      greeting.textContent = `Welcome Back, ${displayName}`;
+      pendingAfterWelcomeBack = onComplete || null;
+
+      if (welcomeBackTimer) clearTimeout(welcomeBackTimer);
+      overlay.classList.remove('hidden');
+      card.classList.remove('welcome-back-anim');
+      void card.offsetWidth;
+      card.classList.add('welcome-back-anim');
+
+      welcomeBackTimer = setTimeout(() => {
+        finishWelcomeBackNow();
+      }, 2250);
+    }
+
+    function finishWelcomeBackNow() {
+      if (welcomeBackTimer) {
+        clearTimeout(welcomeBackTimer);
+        welcomeBackTimer = null;
+      }
+      const overlay = document.getElementById('overlay-welcome-back');
+      if (overlay) overlay.classList.add('hidden');
+      const fn = pendingAfterWelcomeBack;
+      pendingAfterWelcomeBack = null;
+      if (typeof fn === 'function') fn();
     }
 
     function switchAuthTab(mode) {
@@ -1577,7 +1690,7 @@
         localStorage.setItem(STORAGE_SESSION_KEY, username);
         persistLiveSessionState();
 
-        showToast('Account created in your cloud sanctuary! Let’s personalize your notebook.');
+        showToast('Account created! Let’s personalize your notebook.');
         showScreen('screen-onboarding');
       } catch (err) {
         showAuthMessage(err.message || 'Could not create account. Please try again.');
@@ -1611,13 +1724,42 @@
         if (!users[username].profile) {
           showScreen('screen-onboarding');
         } else {
-          enterDashboard();
-          showToast(`Welcome back, ${username} ✨`);
+          const displayName = (users[username].profile.fullName || username).split(' ')[0];
+          playWelcomeBackAnimation(displayName, () => {
+            enterDashboard({ openNotebookDirectly: true });
+          });
         }
       } catch (err) {
         triggerLoginShakeAnimation();
         showAuthMessage(err.message || 'Invalid username or password. Please try again.');
       }
+    }
+
+    function openLogoutConfirmFromMenu() {
+      closeMobileMenu();
+      openLogoutConfirmModal();
+    }
+
+    function openLogoutConfirmModal() {
+      const modal = document.getElementById('modal-logout-confirm');
+      const card = document.getElementById('logout-confirm-card');
+      if (card) {
+        card.style.opacity = '1';
+        card.classList.remove('screen-fade');
+        void card.offsetWidth;
+        card.classList.add('screen-fade');
+      }
+      if (modal) modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLogoutConfirmModal() {
+      document.getElementById('modal-logout-confirm').classList.add('hidden');
+    }
+
+    function confirmLogout() {
+      closeLogoutConfirmModal();
+      handleLogout();
     }
 
     function openForgotModal() {
@@ -1692,7 +1834,7 @@
       });
       await syncMetaToCloud().catch(() => {});
 
-      enterDashboard();
+      enterDashboard({ openNotebookDirectly: true });
       showToast(`Welcome home, ${profile.fullName.split(' ')[0]} 🌧️`);
     }
 
@@ -1731,19 +1873,24 @@
       openJournalNotebook(currentNotebookPage);
     }
 
-    function enterDashboard() {
+    function enterDashboard(options = {}) {
       activeDate = getTodayISO();
       selectedHistoryDate = activeDate;
       calendarViewDate = new Date();
       pageMiniCalMonth = new Date();
-      isNotebookOpen = false;
+      isNotebookOpen = Boolean(options.openNotebookDirectly);
       currentNotebookPage = 0;
       currentTab = 'notebook';
       persistLiveSessionState();
       showScreen('screen-dashboard');
-      switchMainTab('notebook');
       updateClosedCoverDetails();
       renderSettingsForm();
+      if (isNotebookOpen) {
+        switchMainTab('notebook', { skipResetNotebook: true });
+        openJournalNotebook(0);
+      } else {
+        switchMainTab('notebook');
+      }
     }
 
     function updateClosedCoverDetails() {
@@ -1977,6 +2124,10 @@
       }
     }
 
+    function stepJournalDay(deltaDays) {
+      changeJournalDate(shiftISODate(activeDate, deltaDays));
+    }
+
     function jumpToToday() {
       changeJournalDate(getTodayISO());
     }
@@ -1991,6 +2142,7 @@
       renderCurrentNotebookPage();
     }
 
+    // Revision #1: Day-by-day controls alongside date & mini-calendar
     function buildFeatureCalendarBarHTML(entry) {
       const year = pageMiniCalMonth.getFullYear();
       const month = pageMiniCalMonth.getMonth();
@@ -2026,14 +2178,19 @@
       return `
         <div class="mt-3.5 p-3 rounded-2xl bg-white/95 border border-slate-200/90 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
-                <i data-lucide="calendar" class="w-4 h-4"></i>
-              </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="stepJournalDay(-1)" title="Previous Day" aria-label="Previous Day"
+                class="unlock-exempt p-2 rounded-xl bg-slate-100 hover:bg-indigo-100 text-twilight-900 transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
               <div>
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Entry Date</span>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Day-by-Day Entry</span>
                 <span class="text-xs sm:text-sm font-bold text-twilight-900">${formatNiceDate(activeDate)}</span>
               </div>
+              <button type="button" onclick="stepJournalDay(1)" title="Next Day" aria-label="Next Day"
+                class="unlock-exempt p-2 rounded-xl bg-slate-100 hover:bg-indigo-100 text-twilight-900 transition">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
             </div>
 
             <div class="flex items-center gap-1.5">
@@ -2073,7 +2230,7 @@
 
           ${entry.locked ? `
             <div class="mt-3 pt-2.5 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900 bg-amber-50/90 px-3 py-2 rounded-xl">
-              <span class="font-medium flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> Sealed permanently. View answers in History &amp; Insights.</span>
+              <span class="font-medium flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> ${formatNiceDate(activeDate)} is permanently sealed. Other days remain open.</span>
               <button type="button" onclick="switchMainTab('history')" class="unlock-exempt underline font-bold hover:text-amber-700">View History</button>
             </div>
           ` : ''}
@@ -2376,27 +2533,28 @@
           `;
         }
 
+        // Revision #2: 6 Sleep Tracker choices
         case 'sleep': {
-          const sleepIcons = ['🌑', '🌒', '🌓', '🌔', '🌕'];
+          const sleepIcons = ['🌑', '🌒', '🌓', '🌔', '🌕', '✨'];
           return `
             <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-twilight-950 via-twilight-900 to-indigo-950 text-white border border-indigo-400/20">
               <div class="flex items-center gap-2 text-amber-200 text-xs font-semibold mb-3.5">
                 <i data-lucide="moon-star" class="w-4 h-4"></i>
                 <span>Nighttime Rest Log</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 ${SLEEP_LEVELS.map((opt, idx) => {
                   const isSelected = entry.sleep === opt;
                   const pop = animClassFor(`sleep-${opt}`);
                   return `
                     <button type="button" onclick="selectTrackerField('sleep', '${opt}')"
-                      class="choice-btn ${pop} min-h-[56px] sm:min-h-[88px] p-3.5 sm:p-4 rounded-2xl border-2 flex sm:flex-col items-center justify-between sm:justify-center gap-2 ${
+                      class="choice-btn ${pop} min-h-[68px] p-3.5 sm:p-4 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 text-center ${
                         isSelected
                           ? 'bg-amber-300 border-white text-twilight-950 font-extrabold shadow-xl ring-4 ring-amber-200/60'
                           : 'bg-white/10 hover:bg-white/20 border-white/25 text-white'
                       }">
                       <span class="text-2xl">${sleepIcons[idx]}</span>
-                      <span class="text-xs sm:text-sm font-bold">${isSelected ? '✓ ' : ''}${opt}</span>
+                      <span class="text-xs sm:text-sm font-bold">${isSelected ? '✓ ' : ''}${opt.toUpperCase()}</span>
                     </button>
                   `;
                 }).join('')}
@@ -2515,31 +2673,28 @@
           `;
         }
 
+        // Revision #3: Music of the Day — Top 1 only
         case 'music': {
-          const music = entry.music || [{ title: '', singer: '' }, { title: '', singer: '' }, { title: '', singer: '' }];
+          const topMusic = getTop1Music(entry);
           return `
-            <div class="space-y-3">
-              ${[0, 1, 2].map(i => `
-                <div class="p-4 rounded-2xl bg-gradient-to-r from-twilight-900 to-violet-950 text-white flex flex-col sm:flex-row sm:items-center gap-3 shadow-md">
-                  <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-slate-900 via-violet-700 to-amber-200 border-2 border-white/25 flex items-center justify-center shrink-0">
-                    <span class="w-3 h-3 rounded-full bg-twilight-950 border border-amber-200"></span>
-                  </div>
-                  <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                      <label class="block text-[10px] uppercase tracking-wider text-amber-200/85 mb-1">Track #${i + 1} Title</label>
-                      <input type="text" value="${escapeHTML(music[i]?.title || '')}" placeholder="Song title..."
-                        oninput="saveMusic(${i}, 'title', this.value)"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/25 text-sm text-white placeholder-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-amber-300" />
-                    </div>
-                    <div>
-                      <label class="block text-[10px] uppercase tracking-wider text-amber-200/85 mb-1">Singer / Artist</label>
-                      <input type="text" value="${escapeHTML(music[i]?.singer || '')}" placeholder="Artist name..."
-                        oninput="saveMusic(${i}, 'singer', this.value)"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/25 text-sm text-white placeholder-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-amber-300" />
-                    </div>
-                  </div>
+            <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-twilight-900 to-violet-950 text-white flex flex-col sm:flex-row sm:items-center gap-4 shadow-md max-w-2xl mx-auto">
+              <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-slate-900 via-violet-700 to-amber-200 border-2 border-white/25 flex items-center justify-center shrink-0 mx-auto sm:mx-0">
+                <span class="w-4 h-4 rounded-full bg-twilight-950 border border-amber-200"></span>
+              </div>
+              <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider text-amber-200/85 mb-1">Top 1 Song Title</label>
+                  <input type="text" value="${escapeHTML(topMusic.title)}" placeholder="Song title..."
+                    oninput="saveTopMusic('title', this.value)"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/25 text-sm text-white placeholder-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-amber-300" />
                 </div>
-              `).join('')}
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider text-amber-200/85 mb-1">Singer / Artist</label>
+                  <input type="text" value="${escapeHTML(topMusic.singer)}" placeholder="Artist name..."
+                    oninput="saveTopMusic('singer', this.value)"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/25 text-sm text-white placeholder-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-amber-300" />
+                </div>
+              </div>
             </div>
           `;
         }
@@ -2655,7 +2810,6 @@
           `;
         }
 
-        // PAGE 19: 5x5 BINGO (24 BOXES + 1 CENTER STAR ON ALL SCREENS INCLUDING PHONES)
         case 'bingo': {
           const completed = user.bingo || [];
           return `
@@ -2734,22 +2888,18 @@
           `;
         }
 
+        // Revision #4: Screen Time Titans — Top 1 only
         case 'screenTime': {
-          const st = entry.screenTime || [{ name: '', time: '' }, { name: '', time: '' }, { name: '', time: '' }];
-          const medals = ['🥇 #1 Titan', '🥈 #2 Titan', '🥉 #3 Titan'];
+          const topApp = getTop1ScreenTime(entry);
           return `
-            <div class="space-y-3">
-              ${[0, 1, 2].map(i => `
-                <div class="p-4 rounded-2xl bg-white border-2 border-cyan-200 shadow-sm flex flex-col sm:flex-row sm:items-center gap-3">
-                  <span class="px-3 py-1.5 rounded-xl bg-cyan-100 text-cyan-950 text-xs font-bold shrink-0 self-start sm:self-auto">${medals[i]}</span>
-                  <input type="text" value="${escapeHTML(st[i]?.name || '')}" placeholder="App name (e.g., TikTok, YouTube)"
-                    oninput="saveScreenTime(${i}, 'name', this.value)"
-                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
-                  <input type="text" value="${escapeHTML(st[i]?.time || '')}" placeholder="Duration (e.g., 1h 45m)"
-                    oninput="saveScreenTime(${i}, 'time', this.value)"
-                    class="sm:w-36 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cyan-400" />
-                </div>
-              `).join('')}
+            <div class="p-5 sm:p-6 rounded-3xl bg-white border-2 border-cyan-200 shadow-sm flex flex-col sm:flex-row sm:items-center gap-3.5 max-w-2xl mx-auto">
+              <span class="px-3.5 py-2 rounded-xl bg-cyan-100 text-cyan-950 text-xs font-bold shrink-0 self-start sm:self-auto">🥇 Top 1 Titan</span>
+              <input type="text" value="${escapeHTML(topApp.name)}" placeholder="Top app name (e.g., YouTube)"
+                oninput="saveTopScreenTime('name', this.value)"
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+              <input type="text" value="${escapeHTML(topApp.time)}" placeholder="Duration (e.g., 1h 45m)"
+                oninput="saveTopScreenTime('time', this.value)"
+                class="sm:w-36 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cyan-400" />
             </div>
           `;
         }
@@ -2832,12 +2982,12 @@
               </div>
               <span class="text-[11px] uppercase tracking-widest text-amber-200/80">${formatNiceDate(activeDate)}</span>
               <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1 mb-2">
-                ${entry.locked ? 'This Entry is Permanently Sealed' : 'Ready to Seal This Entry?'}
+                ${entry.locked ? 'This Day’s Entry is Permanently Sealed' : 'Ready to Seal This Day’s Entry?'}
               </h3>
               <p class="text-xs sm:text-sm text-indigo-200 max-w-md mx-auto mb-6 leading-relaxed">
                 ${entry.locked
-                  ? 'Once locked, this entry cannot be edited again. You can still read all of your answers anytime in History &amp; Insights.'
-                  : 'Once you are done reflecting across your pages, tap below to lock and protect this day’s journal entry. Once locked, it cannot be edited again.'}
+                  ? 'Once locked, this specific day’s entry cannot be edited again. Other days remain open in your day-by-day journal.'
+                  : 'Locking seals only this selected day’s journal entry. You can still write on other days or read sealed days in History &amp; Insights.'}
               </p>
               ${entry.locked
                 ? `<button type="button" onclick="switchMainTab('history')" class="unlock-exempt choice-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-twilight-950 text-sm font-bold shadow-lg transition">
@@ -2846,7 +2996,7 @@
                    </button>`
                 : `<button type="button" onclick="lockCurrentEntry()" class="unlock-exempt choice-btn inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-twilight-950 text-sm font-bold shadow-lg transition">
                     <i data-lucide="lock" class="w-4 h-4"></i>
-                    <span>Lock &amp; Seal Journal</span>
+                    <span>Lock &amp; Seal This Day</span>
                    </button>`
               }
             </div>
@@ -2863,15 +3013,15 @@
       syncEntryToCloud(activeDate).catch(() => {});
       lastAnimatedKey = 'lock-done';
       renderCurrentNotebookPage();
-      showToast('🔒 Today’s journal has been permanently sealed. You can view it in History.');
+      showToast(`🔒 ${formatNiceDate(activeDate)} is permanently sealed.`);
     }
 
-    function saveMusic(index, key, value) {
+    function saveTopMusic(key, value) {
       updateUserRecord(user => {
         const entry = user.entries[activeDate] || createEmptyEntry();
         if (entry.locked) return;
-        if (!entry.music) entry.music = [{ title: '', singer: '' }, { title: '', singer: '' }, { title: '', singer: '' }];
-        entry.music[index][key] = value;
+        const current = getTop1Music(entry);
+        entry.music = { ...current, [key]: value };
         user.entries[activeDate] = entry;
       });
       syncEntryToCloud(activeDate).catch(() => {});
@@ -2888,12 +3038,12 @@
       syncEntryToCloud(activeDate).catch(() => {});
     }
 
-    function saveScreenTime(index, key, value) {
+    function saveTopScreenTime(key, value) {
       updateUserRecord(user => {
         const entry = user.entries[activeDate] || createEmptyEntry();
         if (entry.locked) return;
-        if (!entry.screenTime) entry.screenTime = [{ name: '', time: '' }, { name: '', time: '' }, { name: '', time: '' }];
-        entry.screenTime[index][key] = value;
+        const current = getTop1ScreenTime(entry);
+        entry.screenTime = { ...current, [key]: value };
         user.entries[activeDate] = entry;
       });
       syncEntryToCloud(activeDate).catch(() => {});
@@ -3105,8 +3255,8 @@
         return;
       }
 
-      const validMusic = (entry.music || []).filter(m => m.title || m.singer);
-      const validApps = (entry.screenTime || []).filter(a => a.name);
+      const topMusic = getTop1Music(entry);
+      const topApp = getTop1ScreenTime(entry);
       const qLabels = [
         'What went okay today?',
         'What drained your energy?',
@@ -3158,11 +3308,11 @@
           </div>
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
             <div class="text-[11px] text-slate-500">Money Spent</div>
-            <div class="text-sm font-bold text-twilight-900">${entry.money || '—'}</div>
+            <div class="text-sm font-bold text-twilight-900">${entry.money ? `💸 ${entry.money}` : '—'}</div>
           </div>
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
-            <div class="text-[11px] text-slate-500">Top Screen Time</div>
-            <div class="text-sm font-bold text-twilight-900 truncate">${validApps.length ? validApps.map(a => a.name).join(', ') : '—'}</div>
+            <div class="text-[11px] text-slate-500">Top 1 Screen Time</div>
+            <div class="text-sm font-bold text-twilight-900 truncate">${topApp.name ? `${topApp.name}${topApp.time ? ` (${topApp.time})` : ''}` : '—'}</div>
           </div>
         </div>
 
@@ -3181,12 +3331,10 @@
             </div>
           ` : ''}
 
-          ${validMusic.length ? `
+          ${(topMusic.title || topMusic.singer) ? `
             <div class="p-4 rounded-2xl bg-violet-50/60 border border-violet-200/70">
-              <div class="text-xs font-bold text-violet-900 mb-1.5">🎵 Music of the Day</div>
-              <ul class="text-sm text-slate-800 space-y-1">
-                ${validMusic.map((m, i) => `<li><span class="font-semibold">#${i + 1} ${escapeHTML(m.title)}</span> ${m.singer ? `— <span class="text-slate-600">${escapeHTML(m.singer)}</span>` : ''}</li>`).join('')}
-              </ul>
+              <div class="text-xs font-bold text-violet-900 mb-1">🎵 Top 1 Music of the Day</div>
+              <p class="text-sm text-slate-800"><span class="font-semibold">${escapeHTML(topMusic.title || 'Untitled')}</span> ${topMusic.singer ? `— <span class="text-slate-600">${escapeHTML(topMusic.singer)}</span>` : ''}</p>
             </div>
           ` : ''}
 
